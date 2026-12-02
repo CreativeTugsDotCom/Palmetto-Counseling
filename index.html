@@ -1,0 +1,3960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palmetto Counseling of Hartsville | The Living Landscape</title>
+  <meta name="description" content="Palmetto Counseling of Hartsville provides individual, family, and group counseling, EMDR, equine-assisted services, Employee Assistance Programs, Critical Incident Response, and LPC supervision on 30 private acres outside Hartsville, SC.">
+
+  <!-- Typography: Lora (editorial headings) & DM Sans (body & navigation) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       PALMETTO COUNSELING OF HARTSVILLE — DESIGN TOKENS
+       Brand Palette (Strict Adherence):
+       - Deep Cypress: #19362F
+       - Graphite:     #252A29
+       - Lichen:       #D4DF82
+       - Earth Clay:   #B87559
+       - Soft Chalk:   #F2F0E7
+       ========================================================================== */
+    :root {
+      --cypress: #19362F;
+      --cypress-deep: #122823;
+      --cypress-soft: rgba(25, 54, 47, 0.08);
+      --graphite: #252A29;
+      --graphite-muted: rgba(37, 42, 41, 0.74);
+      --graphite-subtle: rgba(37, 42, 41, 0.14);
+      --lichen: #D4DF82;
+      --lichen-soft: rgba(212, 223, 130, 0.22);
+      --clay: #B87559;
+      --clay-deep: #965B42;
+      --clay-soft: rgba(184, 117, 89, 0.14);
+      --chalk: #F2F0E7;
+      --chalk-light: #F8F7F2;
+      --chalk-warm: #E8E4D6;
+
+      --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 18px;
+      --radius-lg: 32px;
+      --radius-arch: 240px 240px 24px 24px;
+      --radius-organic: 58% 42% 48% 52% / 44% 52% 48% 56%;
+
+      --shadow-soft: 0 18px 46px rgba(25, 54, 47, 0.09);
+      --shadow-lift: 0 24px 60px rgba(25, 54, 47, 0.14);
+
+      --container-max: 1240px;
+      --gutter: clamp(1.25rem, 4vw, 3.5rem);
+      --nav-height: 82px;
+      --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Reset & Base Accessibility */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 24px);
+      font-size: 16px;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--graphite);
+      background-color: var(--chalk);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+      transition: color 0.25s var(--ease-organic), opacity 0.25s var(--ease-organic);
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* Accessible Focus Indicators (WCAG 2.2 AA) */
+    :focus-visible {
+      outline: 3px solid var(--clay);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .bg-cypress :focus-visible,
+    .site-footer :focus-visible {
+      outline-color: var(--lichen);
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: fixed;
+      top: -120px;
+      left: 1rem;
+      z-index: 2000;
+      background: var(--cypress);
+      color: var(--chalk);
+      padding: 0.85rem 1.4rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 500;
+      box-shadow: var(--shadow-lift);
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    /* Editorial Typography (Restrained & Legible) */
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      line-height: 1.2;
+      margin-top: 0;
+      letter-spacing: -0.012em;
+    }
+
+    h1 {
+      font-size: clamp(2.15rem, 4.4vw, 3.65rem);
+      line-height: 1.14;
+    }
+
+    h2 {
+      font-size: clamp(1.75rem, 3.1vw, 2.55rem);
+      line-height: 1.2;
+    }
+
+    h3 {
+      font-size: clamp(1.25rem, 1.9vw, 1.65rem);
+      line-height: 1.28;
+    }
+
+    h4 {
+      font-size: 1.12rem;
+      line-height: 1.35;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 1.15rem;
+      max-width: 64ch;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--clay-deep);
+      margin-bottom: 1rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1.5px;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    .bg-cypress .eyebrow {
+      color: var(--lichen);
+    }
+
+    .lead {
+      font-size: clamp(1.04rem, 1.35vw, 1.2rem);
+      color: var(--graphite-muted);
+      line-height: 1.72;
+    }
+
+    .bg-cypress .lead {
+      color: rgba(242, 240, 231, 0.86);
+    }
+
+    .caption-note {
+      font-size: 0.82rem;
+      color: var(--graphite-muted);
+      font-style: italic;
+      margin-top: 0.6rem;
+      margin-bottom: 0;
+    }
+
+    .bg-cypress .caption-note {
+      color: rgba(242, 240, 231, 0.72);
+    }
+
+    /* Container & Section Architecture */
+    .container {
+      width: min(100% - (var(--gutter) * 2), var(--container-max));
+      margin-inline: auto;
+    }
+
+    .section {
+      position: relative;
+      padding-block: clamp(4.5rem, 8.5vw, 7.5rem);
+    }
+
+    .bg-chalk {
+      background-color: var(--chalk);
+      color: var(--graphite);
+    }
+
+    .bg-chalk-warm {
+      background-color: var(--chalk-warm);
+      color: var(--graphite);
+    }
+
+    .bg-cypress {
+      background-color: var(--cypress);
+      color: var(--chalk);
+    }
+
+    /* Buttons (Accessible Touch Targets & Refined States) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      min-height: 46px;
+      padding: 0.78rem 1.55rem;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      font-size: 0.94rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-organic), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--cypress);
+      color: var(--chalk);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--cypress-deep);
+      box-shadow: 0 10px 24px rgba(25, 54, 47, 0.22);
+    }
+
+    .btn-lichen {
+      background-color: var(--lichen);
+      color: var(--cypress-deep);
+    }
+
+    .btn-lichen:hover {
+      background-color: #dce692;
+      box-shadow: 0 10px 24px rgba(212, 223, 130, 0.25);
+    }
+
+    .btn-clay {
+      background-color: var(--clay);
+      color: var(--chalk-light);
+    }
+
+    .btn-clay:hover {
+      background-color: var(--clay-deep);
+      box-shadow: 0 10px 24px rgba(184, 117, 89, 0.26);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: rgba(25, 54, 47, 0.35);
+      color: var(--cypress);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cypress);
+      background-color: var(--cypress-soft);
+    }
+
+    .btn-outline-light {
+      background-color: rgba(242, 240, 231, 0.08);
+      border-color: rgba(242, 240, 231, 0.48);
+      color: var(--chalk);
+    }
+
+    .btn-outline-light:hover {
+      background-color: rgba(242, 240, 231, 0.18);
+      border-color: var(--chalk);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION (Refined, Journey-Led, Accessible)
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0.85rem;
+      left: 1rem;
+      right: 1rem;
+      max-width: 1320px;
+      margin-inline: auto;
+      z-index: 1000;
+      height: calc(var(--nav-height) - 8px);
+      display: flex;
+      align-items: center;
+      border-radius: 999px;
+      transition: background-color 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease, transform 0.35s var(--ease-organic);
+      background-color: rgba(25, 54, 47, 0.48);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(242, 240, 231, 0.22);
+      box-shadow: 0 12px 32px rgba(18, 40, 35, 0.18);
+      color: var(--chalk);
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(242, 240, 231, 0.94);
+      color: var(--graphite);
+      border-color: rgba(25, 54, 47, 0.14);
+      box-shadow: 0 14px 36px rgba(25, 54, 47, 0.12);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      width: 100%;
+      min-width: 0;
+      padding-inline: clamp(0.85rem, 1.5vw, 1.4rem);
+      margin-inline: auto;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      opacity: 0.78;
+      white-space: nowrap;
+    }
+
+    .primary-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link,
+    .nav-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.48rem 0.62rem;
+      border-radius: 999px;
+      background: transparent;
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      color: inherit;
+      white-space: nowrap;
+      transition: background-color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-trigger:hover {
+      background-color: rgba(212, 223, 130, 0.2);
+    }
+
+    .site-header.is-scrolled .nav-link:hover,
+    .site-header.is-scrolled .nav-trigger:hover {
+      background-color: rgba(25, 54, 47, 0.08);
+    }
+
+    .nav-chevron {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-item[data-open="true"] .nav-chevron {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 14px);
+      left: 0;
+      min-width: 270px;
+      background-color: var(--chalk-light);
+      color: var(--graphite);
+      border: 1px solid rgba(25, 54, 47, 0.12);
+      border-radius: 24px;
+      padding: 0.65rem;
+      box-shadow: var(--shadow-lift);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.22s ease, transform 0.22s var(--ease-organic), visibility 0.22s;
+      z-index: 1200;
+    }
+
+    .nav-item[data-open="true"] .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-link {
+      display: flex;
+      flex-direction: column;
+      padding: 0.65rem 0.9rem;
+      border-radius: 16px;
+      text-decoration: none;
+      transition: background-color 0.2s ease;
+    }
+
+    .dropdown-link:hover {
+      background-color: var(--chalk-warm);
+    }
+
+    .dropdown-title {
+      font-weight: 500;
+      font-size: 0.92rem;
+      color: var(--cypress);
+    }
+
+    .dropdown-desc {
+      font-size: 0.78rem;
+      color: var(--graphite-muted);
+      margin-top: 0.15rem;
+    }
+
+    .header-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-decoration: none;
+      opacity: 0.92;
+      white-space: nowrap;
+    }
+
+    .header-phone:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .btn-header {
+      min-height: 40px;
+      padding: 0.55rem 1.1rem;
+      font-size: 0.85rem;
+      line-height: 1.1;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .site-header:not(.is-scrolled) .btn-header {
+      background-color: var(--lichen);
+      color: var(--cypress-deep);
+    }
+
+    .site-header:not(.is-scrolled) .btn-header:hover {
+      background-color: #dce692;
+      box-shadow: 0 8px 20px rgba(212, 223, 130, 0.28);
+    }
+
+    .site-header.is-scrolled .btn-header {
+      background-color: var(--cypress);
+      color: var(--chalk);
+    }
+
+    .site-header.is-scrolled .btn-header:hover {
+      background-color: var(--cypress-deep);
+      box-shadow: 0 8px 20px rgba(25, 54, 47, 0.22);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background-color: var(--cypress);
+      color: var(--chalk);
+      padding: 1.5rem var(--gutter) 3rem;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.35s var(--ease-organic);
+      visibility: hidden;
+    }
+
+    .mobile-drawer.is-open {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .mobile-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(242, 240, 231, 0.16);
+      margin-bottom: 1.5rem;
+    }
+
+    .mobile-nav-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .mobile-nav-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--lichen);
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+
+    .mobile-nav-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .mobile-nav-links a {
+      display: block;
+      padding: 0.6rem 0;
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(242, 240, 231, 0.08);
+    }
+
+    /* ==========================================================================
+       HERO — THE LIVING LANDSCAPE (Full-Bleed Image-Led Opening)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      padding-top: calc(var(--nav-height) + 3.5rem);
+      padding-bottom: clamp(5.5rem, 10vw, 8rem);
+      background-color: var(--cypress-deep);
+      color: var(--chalk);
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      filter: brightness(0.74) saturate(0.92);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(18, 40, 35, 0.62) 0%, rgba(18, 40, 35, 0.28) 42%, rgba(25, 54, 47, 0.88) 100%),
+        linear-gradient(90deg, rgba(18, 40, 35, 0.78) 0%, rgba(18, 40, 35, 0.25) 62%, transparent 100%);
+      z-index: 1;
+    }
+
+    .hero-topo-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.28;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: end;
+    }
+
+    .hero-title {
+      color: var(--chalk);
+      margin-bottom: 1.35rem;
+      max-width: 18ch;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--lichen);
+      font-weight: 400;
+    }
+
+    .hero-copy {
+      font-size: clamp(1.02rem, 1.3vw, 1.16rem);
+      color: rgba(242, 240, 231, 0.9);
+      max-width: 54ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      align-items: flex-end;
+    }
+
+    .hero-inset-frame {
+      position: relative;
+      width: min(100%, 340px);
+      border-radius: var(--radius-arch);
+      overflow: hidden;
+      border: 1px solid rgba(242, 240, 231, 0.35);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.34);
+      background: var(--cypress);
+    }
+
+    .hero-inset-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+
+    .hero-inset-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.15rem 1.25rem;
+      background: linear-gradient(180deg, transparent, rgba(18, 40, 35, 0.92));
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--chalk);
+    }
+
+    .hero-inset-caption strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      color: var(--lichen);
+      font-size: 0.96rem;
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem 2rem;
+      margin-top: 2.5rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid rgba(242, 240, 231, 0.22);
+      font-size: 0.86rem;
+      color: rgba(242, 240, 231, 0.84);
+    }
+
+    .hero-meta-item strong {
+      color: var(--lichen);
+      font-weight: 500;
+      display: block;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.15rem;
+    }
+
+    /* Organic Wave & Contour Transitions */
+    .organic-divider {
+      position: relative;
+      width: 100%;
+      line-height: 0;
+      overflow: hidden;
+      margin-top: -1px;
+      margin-bottom: -1px;
+    }
+
+    .organic-divider svg {
+      display: block;
+      width: 100%;
+      height: clamp(50px, 6.8vw, 98px);
+    }
+
+    .organic-divider svg {
+      display: block;
+      width: 100%;
+      height: clamp(46px, 6.5vw, 96px);
+    }
+
+    .hero-bottom-curve {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      line-height: 0;
+      pointer-events: none;
+    }
+
+    .hero-bottom-curve svg {
+      width: 100%;
+      height: clamp(44px, 6vw, 84px);
+    }
+
+    /* ==========================================================================
+       SUPPORT NAVIGATOR ("Where should we direct you?") — COMMAND 21
+       ========================================================================== */
+    .navigator-section {
+      padding-top: clamp(2.5rem, 5vw, 4.5rem);
+      padding-bottom: clamp(4rem, 7vw, 6.5rem);
+      position: relative;
+    }
+
+    .navigator-shell {
+      position: relative;
+      background-color: var(--chalk-light);
+      border: 1px solid rgba(25, 54, 47, 0.12);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 4vw, 3.25rem);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .navigator-topo {
+      position: absolute;
+      top: -40px;
+      right: -60px;
+      width: 420px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .navigator-header {
+      max-width: 62ch;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .journey-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .journey-tab {
+      text-align: left;
+      padding: 1.3rem 1.4rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid rgba(25, 54, 47, 0.14);
+      background-color: var(--chalk);
+      cursor: pointer;
+      transition: all 0.25s var(--ease-organic);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .journey-tab:hover {
+      border-color: var(--clay);
+      transform: translateY(-2px);
+    }
+
+    .journey-tab[aria-selected="true"] {
+      background-color: var(--cypress);
+      color: var(--chalk);
+      border-color: var(--cypress);
+      box-shadow: 0 14px 32px rgba(25, 54, 47, 0.2);
+    }
+
+    .journey-tab-num {
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--clay-deep);
+      font-weight: 600;
+    }
+
+    .journey-tab[aria-selected="true"] .journey-tab-num {
+      color: var(--lichen);
+    }
+
+    .journey-tab-title {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 500;
+    }
+
+    .journey-tab-sub {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      line-height: 1.45;
+    }
+
+    .navigator-panel {
+      display: none;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(1.5rem, 4vw, 3rem);
+      align-items: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(25, 54, 47, 0.12);
+      position: relative;
+      z-index: 1;
+    }
+
+    .navigator-panel.is-active {
+      display: grid;
+      animation: fadeSlide 0.35s var(--ease-organic);
+    }
+
+    .navigator-links-list {
+      list-style: none;
+      margin: 1.25rem 0 1.75rem;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.7rem;
+    }
+
+    .navigator-links-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.78rem 1rem;
+      border-radius: 12px;
+      background-color: var(--chalk);
+      border: 1px solid rgba(25, 54, 47, 0.12);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--cypress);
+    }
+
+    .navigator-links-list a:hover {
+      background-color: var(--lichen-soft);
+      border-color: var(--cypress);
+    }
+
+    .navigator-visual {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .navigator-visual img {
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      object-fit: cover;
+    }
+
+    .navigator-privacy-note {
+      margin-top: 1.25rem;
+      font-size: 0.82rem;
+      color: var(--graphite-muted);
+    }
+
+    /* ==========================================================================
+       ABOUT PALMETTO — ASYMMETRICAL OVERLAPPING PHOTOGRAPHY
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(2.5rem, 6vw, 5.5rem);
+      align-items: center;
+    }
+
+    .about-collage {
+      position: relative;
+      padding-bottom: 4.5rem;
+      padding-right: 2.5rem;
+    }
+
+    .about-photo-main {
+      border-radius: 26px 26px 26px 140px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .about-photo-main img {
+      width: 100%;
+      aspect-ratio: 4 / 4.8;
+      object-fit: cover;
+    }
+
+    .about-photo-overlap {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 54%;
+      border-radius: 120px 120px 20px 20px;
+      overflow: hidden;
+      border: 6px solid var(--chalk);
+      box-shadow: var(--shadow-lift);
+      background: var(--chalk);
+    }
+
+    .about-photo-overlap img {
+      width: 100%;
+      aspect-ratio: 4 / 3.4;
+      object-fit: cover;
+    }
+
+    .about-badge {
+      position: absolute;
+      top: 1.5rem;
+      left: -1.25rem;
+      background-color: var(--cypress);
+      color: var(--chalk);
+      padding: 1.05rem 1.35rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lift);
+      max-width: 220px;
+    }
+
+    .about-badge strong {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      color: var(--lichen);
+      display: block;
+      line-height: 1.1;
+      margin-bottom: 0.25rem;
+    }
+
+    .about-badge span {
+      font-size: 0.82rem;
+      line-height: 1.4;
+      display: block;
+    }
+
+    .editorial-pillars {
+      display: grid;
+      gap: 1.25rem;
+      margin-block: 2rem;
+      padding-left: 1.35rem;
+      border-left: 2px solid var(--clay);
+    }
+
+    .editorial-pillar h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.3rem;
+      color: var(--cypress);
+    }
+
+    .editorial-pillar p {
+      margin-bottom: 0;
+      font-size: 0.94rem;
+      color: var(--graphite-muted);
+    }
+
+    /* ==========================================================================
+       PERSONAL & FAMILY SUPPORT + SERVICES (Editorial Split + Interactive List)
+       ========================================================================== */
+    .services-intro-band {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: end;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .services-panoramic {
+      position: relative;
+      border-radius: 36px 36px 140px 36px;
+      overflow: hidden;
+      margin-bottom: clamp(3rem, 5vw, 4.5rem);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .services-panoramic img {
+      width: 100%;
+      aspect-ratio: 21 / 8.5;
+      object-fit: cover;
+    }
+
+    .services-panoramic-overlay {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      background: rgba(242, 240, 231, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 1.1rem 1.45rem;
+      border-radius: var(--radius-md);
+      max-width: 420px;
+      border: 1px solid rgba(25, 54, 47, 0.12);
+    }
+
+    .services-panoramic-overlay p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--graphite);
+    }
+
+    /* Non-boxy interactive service rows */
+    .service-directory {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+
+    .service-index-sticky {
+      position: sticky;
+      top: calc(var(--nav-height) + 2rem);
+    }
+
+    .service-rows {
+      border-top: 1px solid rgba(25, 54, 47, 0.18);
+    }
+
+    .service-row {
+      border-bottom: 1px solid rgba(25, 54, 47, 0.18);
+    }
+
+    .service-row-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 1.45rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .service-row-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.18rem, 1.8vw, 1.45rem);
+      color: var(--cypress);
+      font-weight: 500;
+    }
+
+    .service-row-tag {
+      font-size: 0.78rem;
+      color: var(--clay-deep);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    .service-row-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(25, 54, 47, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .service-row-trigger[aria-expanded="true"] .service-row-icon {
+      background-color: var(--cypress);
+      color: var(--chalk);
+      transform: rotate(45deg);
+    }
+
+    .service-row-body {
+      padding-bottom: 1.65rem;
+      color: var(--graphite-muted);
+      font-size: 0.96rem;
+    }
+
+    .service-row-body[hidden] {
+      display: none;
+    }
+
+    .service-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.4rem;
+      margin-top: 0.9rem;
+      font-size: 0.86rem;
+      color: var(--cypress);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       SPECIALIZED SERVICES (EMDR, Co-Parenting Boot Camp, ADHD, Addiction)
+       ========================================================================== */
+    .specialized-spread {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+      margin-bottom: clamp(4rem, 7vw, 6.5rem);
+    }
+
+    .specialized-spread.is-reversed .specialized-media {
+      order: 2;
+    }
+
+    .specialized-media {
+      position: relative;
+    }
+
+    .specialized-media-frame {
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .specialized-media-frame.arch-crop {
+      border-radius: 220px 220px 24px 24px;
+    }
+
+    .specialized-media-frame.leaf-crop {
+      border-radius: 120px 24px 120px 24px;
+    }
+
+    .specialized-media-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3.4;
+      object-fit: cover;
+    }
+
+    .detail-list {
+      list-style: none;
+      margin: 1.4rem 0 1.8rem;
+      padding: 0;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .detail-list li {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid rgba(25, 54, 47, 0.12);
+      font-size: 0.93rem;
+    }
+
+    .detail-list strong {
+      color: var(--cypress);
+      font-weight: 600;
+    }
+
+    .specialized-duo {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(1.75rem, 4vw, 3rem);
+      align-items: stretch;
+    }
+
+    .editorial-feature-panel {
+      background-color: var(--chalk-light);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 3.5vw, 2.75rem);
+      border: 1px solid rgba(25, 54, 47, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .editorial-feature-panel.clay-accent {
+      background-color: var(--clay-soft);
+      border-color: rgba(184, 117, 89, 0.28);
+    }
+
+    /* ==========================================================================
+       EQUINE-ASSISTED SERVICES (Exclusive Home for Equine Imagery)
+       ========================================================================== */
+    .equine-section {
+      position: relative;
+      background-color: var(--chalk-warm);
+      overflow: hidden;
+    }
+
+    .equine-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: center;
+    }
+
+    .equine-composition {
+      position: relative;
+    }
+
+    .equine-primary-photo {
+      border-radius: 42% 58% 46% 54% / 36% 42% 58% 64%;
+      overflow: hidden;
+      box-shadow: var(--shadow-lift);
+    }
+
+    .equine-primary-photo img {
+      width: 100%;
+      aspect-ratio: 4 / 4.2;
+      object-fit: cover;
+    }
+
+    .equine-credential-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-block: 1.5rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      background-color: rgba(25, 54, 47, 0.09);
+      color: var(--cypress);
+      border: 1px solid rgba(25, 54, 47, 0.14);
+    }
+
+    .bg-cypress .pill {
+      background-color: rgba(212, 223, 130, 0.14);
+      color: var(--lichen);
+      border-color: rgba(212, 223, 130, 0.28);
+    }
+
+    /* ==========================================================================
+       ORGANIZATIONAL SUPPORT (Deep Cypress Band — EAP & Critical Incident)
+       ========================================================================== */
+    .org-header-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: end;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .org-pathway-toggle {
+      display: inline-flex;
+      background: rgba(242, 240, 231, 0.1);
+      padding: 0.35rem;
+      border-radius: 999px;
+      border: 1px solid rgba(242, 240, 231, 0.2);
+      margin-bottom: 2rem;
+    }
+
+    .org-toggle-btn {
+      padding: 0.65rem 1.35rem;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--chalk);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .org-toggle-btn[aria-selected="true"] {
+      background-color: var(--lichen);
+      color: var(--cypress-deep);
+    }
+
+    .org-panel {
+      display: none;
+    }
+
+    .org-panel.is-active {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+      animation: fadeSlide 0.35s var(--ease-organic);
+    }
+
+    .eap-partners-list {
+      list-style: none;
+      margin: 1.5rem 0;
+      padding: 0;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .eap-partner-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      background: rgba(242, 240, 231, 0.08);
+      border: 1px solid rgba(242, 240, 231, 0.16);
+    }
+
+    .eap-visits {
+      font-family: var(--font-serif);
+      color: var(--lichen);
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    .cir-block {
+      margin-top: clamp(3.5rem, 6vw, 5.5rem);
+      padding-top: clamp(3rem, 5vw, 4.5rem);
+      border-top: 1px solid rgba(242, 240, 231, 0.18);
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+
+    .cir-photo {
+      border-radius: 28px 140px 28px 28px;
+      overflow: hidden;
+      border: 1px solid rgba(242, 240, 231, 0.18);
+    }
+
+    .cir-photo img {
+      width: 100%;
+      aspect-ratio: 4 / 3.2;
+      object-fit: cover;
+    }
+
+    /* ==========================================================================
+       PROGRAMS & PROFESSIONAL DEVELOPMENT + TAKING THE REINS
+       ========================================================================== */
+    .taking-reins-band {
+      background-color: var(--chalk-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(184, 117, 89, 0.25);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      margin-bottom: clamp(3.5rem, 6vw, 5.5rem);
+    }
+
+    .taking-reins-media {
+      position: relative;
+      min-height: 360px;
+    }
+
+    .taking-reins-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .taking-reins-content {
+      padding: clamp(2rem, 4.5vw, 3.75rem);
+      position: relative;
+    }
+
+    .supervision-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+
+    .fee-callout {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      padding: 0.9rem 1.4rem;
+      border-radius: var(--radius-md);
+      background-color: var(--lichen-soft);
+      border: 1px solid rgba(25, 54, 47, 0.16);
+      margin-block: 1.25rem;
+    }
+
+    .fee-callout strong {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      color: var(--cypress);
+    }
+
+    /* ==========================================================================
+       OUR TEAM (Editorial Clinician Directory — No Fabricated Portraits)
+       ========================================================================== */
+    .team-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+      gap: 2rem;
+      align-items: end;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .team-editorial-list {
+      display: grid;
+      gap: 2.25rem;
+    }
+
+    .clinician-profile {
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr);
+      gap: clamp(1.5rem, 3.5vw, 2.75rem);
+      align-items: start;
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      border-radius: var(--radius-lg);
+      background-color: var(--chalk-light);
+      border: 1px solid rgba(25, 54, 47, 0.1);
+      transition: box-shadow 0.25s ease;
+    }
+
+    .clinician-profile:hover {
+      box-shadow: var(--shadow-soft);
+    }
+
+    .clinician-profile:nth-child(even) {
+      margin-left: clamp(0rem, 4vw, 3.5rem);
+    }
+
+    .clinician-monogram {
+      width: 170px;
+      aspect-ratio: 1 / 1.12;
+      border-radius: 100px 100px 18px 18px;
+      overflow: hidden;
+      background-color: var(--cypress);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+      border: 1px solid rgba(25, 54, 47, 0.14);
+      box-shadow: 0 12px 28px rgba(25, 54, 47, 0.1);
+    }
+
+    .clinician-monogram img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .clinician-monogram.tone-clay {
+      background-color: var(--clay);
+    }
+
+    .clinician-monogram.tone-graphite {
+      background-color: var(--graphite);
+    }
+
+    .clinician-credentials {
+      font-size: 0.86rem;
+      color: var(--clay-deep);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    .clinician-contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(25, 54, 47, 0.12);
+      font-size: 0.9rem;
+    }
+
+    .clinician-contact-bar a {
+      color: var(--cypress);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       NEW CLIENTS — BEFORE YOU BEGIN
+       ========================================================================== */
+    .new-clients-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+
+    .arrival-photo-stack {
+      position: relative;
+    }
+
+    .arrival-photo-stack img {
+      border-radius: 28px 28px 140px 28px;
+      width: 100%;
+      aspect-ratio: 4 / 3.5;
+      object-fit: cover;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .step-timeline {
+      list-style: none;
+      margin: 2rem 0;
+      padding: 0;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .step-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background-color: var(--cypress);
+      color: var(--lichen);
+      font-family: var(--font-serif);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .policy-box {
+      background-color: var(--chalk-light);
+      border-left: 4px solid var(--cypress);
+      padding: 1.5rem;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin-top: 1.75rem;
+    }
+
+    /* ==========================================================================
+       FIELD NOTES (Editorial Resource Section + Accessible Reader Modal)
+       ========================================================================== */
+    .field-notes-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(1.75rem, 4vw, 3rem);
+      align-items: start;
+    }
+
+    .note-featured {
+      background-color: var(--chalk-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(25, 54, 47, 0.1);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .note-featured img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .note-featured-body {
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+    }
+
+    .note-list {
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .note-item {
+      padding: 1.35rem 1.5rem;
+      border-radius: var(--radius-md);
+      background-color: var(--chalk-light);
+      border: 1px solid rgba(25, 54, 47, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .note-cat {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--clay-deep);
+      font-weight: 600;
+    }
+
+    .note-read-btn {
+      align-self: flex-start;
+      background: transparent;
+      border: none;
+      padding: 0.35rem 0;
+      color: var(--cypress);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: underline;
+    }
+
+    /* Accessible Modal for Field Notes */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2200;
+      background: rgba(18, 40, 35, 0.72);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      background: var(--chalk-light);
+      color: var(--graphite);
+      width: min(100%, 720px);
+      max-height: 88svh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 4vw, 3rem);
+      box-shadow: var(--shadow-lift);
+      position: relative;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(25, 54, 47, 0.2);
+      background: var(--chalk);
+      color: var(--cypress);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       CONTACT & INQUIRY (Truthful Static Form + Direct Clinician Directory)
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+
+    .contact-card {
+      background-color: var(--chalk-light);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 3.5vw, 2.75rem);
+      border: 1px solid rgba(25, 54, 47, 0.12);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .form-row-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field-group label {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--cypress);
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      padding: 0.82rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid rgba(25, 54, 47, 0.2);
+      background-color: var(--chalk);
+      color: var(--graphite);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      background-color: #ffffff;
+      border-color: var(--cypress);
+    }
+
+    .field-error {
+      font-size: 0.8rem;
+      color: var(--clay-deep);
+      min-height: 1.1em;
+    }
+
+    .form-feedback {
+      padding: 1.15rem 1.25rem;
+      border-radius: 14px;
+      background-color: var(--lichen-soft);
+      border: 1px solid rgba(25, 54, 47, 0.2);
+      color: var(--cypress-deep);
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .form-feedback[hidden] {
+      display: none;
+    }
+
+    .direct-directory-list {
+      list-style: none;
+      margin: 1.5rem 0;
+      padding: 0;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .direct-directory-item {
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius-md);
+      background-color: rgba(25, 54, 47, 0.05);
+      border: 1px solid rgba(25, 54, 47, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+
+    .privacy-callout {
+      font-size: 0.84rem;
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      background-color: var(--clay-soft);
+      border: 1px solid rgba(184, 117, 89, 0.28);
+      color: var(--graphite);
+      margin-bottom: 1.25rem;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--cypress-deep);
+      color: var(--chalk);
+      padding-top: clamp(4rem, 7vw, 6rem);
+      padding-bottom: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 0.85fr));
+      gap: clamp(2rem, 4vw, 3.5rem);
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(242, 240, 231, 0.14);
+    }
+
+    .footer-heading {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lichen);
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: rgba(242, 240, 231, 0.84);
+    }
+
+    .footer-links a:hover {
+      color: var(--lichen);
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 1.75rem;
+      font-size: 0.82rem;
+      color: rgba(242, 240, 231, 0.7);
+    }
+
+    /* Subtle Purposeful Animations */
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      transition: opacity 0.65s var(--ease-organic), transform 0.65s var(--ease-organic);
+    }
+
+    .js-enhanced .reveal:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .js-enhanced .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Respect Reduced Motion (WCAG 2.2 AA & COMMAND 25) */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .js-enhanced .reveal:not(.is-visible) {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (Mobile-First Recomposition — COMMAND 23)
+       ========================================================================== */
+    @media (max-width: 1380px) {
+      .header-phone {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1180px) {
+      .primary-nav,
+      .header-phone {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .about-grid,
+      .services-intro-band,
+      .service-directory,
+      .specialized-spread,
+      .equine-layout,
+      .org-header-grid,
+      .org-panel.is-active,
+      .cir-block,
+      .taking-reins-band,
+      .supervision-grid,
+      .team-intro,
+      .new-clients-grid,
+      .field-notes-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .specialized-spread.is-reversed .specialized-media {
+        order: 0;
+      }
+
+      .hero-aside {
+        align-items: flex-start;
+      }
+
+      .service-index-sticky {
+        position: static;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .journey-tabs,
+      .navigator-panel.is-active,
+      .specialized-duo,
+      .form-row-two,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .clinician-profile {
+        grid-template-columns: 1fr;
+      }
+
+      .clinician-profile:nth-child(even) {
+        margin-left: 0;
+      }
+
+      .clinician-monogram {
+        width: 120px;
+      }
+
+      .about-collage {
+        padding-right: 0;
+        padding-bottom: 0;
+      }
+
+      .about-photo-overlap {
+        position: relative;
+        width: 82%;
+        margin-top: -3.5rem;
+        margin-left: auto;
+      }
+
+      .about-badge {
+        position: relative;
+        top: 0;
+        left: 0;
+        margin-bottom: 1rem;
+        max-width: 100%;
+      }
+
+      .services-panoramic img {
+        aspect-ratio: 16 / 10;
+      }
+
+      .services-panoramic-overlay {
+        position: static;
+        max-width: 100%;
+        border-radius: 0;
+      }
+
+      .detail-list li {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+      }
+
+      .site-header {
+        top: 0.6rem;
+        left: 0.75rem;
+        right: 0.75rem;
+        height: 66px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header-cta .btn-header {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ======================================================================
+       SITE HEADER — Journey-Led Navigation
+       ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="#home" aria-label="Palmetto Counseling of Hartsville — Home">
+        <!-- Custom Brand Emblem: Topographic Cypress & Pathway -->
+        <svg class="brand-icon" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="1.4" opacity="0.5"/>
+          <path d="M8 27C14 21 19 20 24 23C29 26 33 24 37 19" stroke="#D4DF82" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M11 32C16 27 21 26 26 29C30 31 33 29 36 26" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.8"/>
+          <path d="M22 10V21M22 14L17 18M22 15L27 19" stroke="#B87559" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Palmetto Counseling</span>
+          <span class="brand-sub">of Hartsville, SC</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li class="nav-item" data-dropdown>
+            <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-personal">
+              Personal &amp; Family
+              <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="dropdown-menu" id="menu-personal">
+              <a class="dropdown-link" href="#personal-family">
+                <span class="dropdown-title">Personal &amp; Family Support</span>
+                <span class="dropdown-desc">Individual, family &amp; group counseling</span>
+              </a>
+              <a class="dropdown-link" href="#services">
+                <span class="dropdown-title">Counseling Services</span>
+                <span class="dropdown-desc">CBT, solution-focused &amp; behavioral care</span>
+              </a>
+              <a class="dropdown-link" href="#specialized">
+                <span class="dropdown-title">Specialized Services</span>
+                <span class="dropdown-desc">EMDR, Co-Parenting, ADHD &amp; Addiction</span>
+              </a>
+              <a class="dropdown-link" href="#equine">
+                <span class="dropdown-title">Equine-Assisted Services</span>
+                <span class="dropdown-desc">In partnership with Equine Intervention, LLC</span>
+              </a>
+              <a class="dropdown-link" href="#new-clients">
+                <span class="dropdown-title">Before You Begin</span>
+                <span class="dropdown-desc">Insurance, Medicaid &amp; first-visit guide</span>
+              </a>
+            </div>
+          </li>
+
+          <li class="nav-item" data-dropdown>
+            <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-org">
+              Organizations
+              <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="dropdown-menu" id="menu-org">
+              <a class="dropdown-link" href="#organizations">
+                <span class="dropdown-title">Organizational Overview</span>
+                <span class="dropdown-desc">Workshops, consultation &amp; teambuilding</span>
+              </a>
+              <a class="dropdown-link" href="#eap">
+                <span class="dropdown-title">Employee Assistance Programs</span>
+                <span class="dropdown-desc">Employer proposals &amp; employee direct access</span>
+              </a>
+              <a class="dropdown-link" href="#critical-incident">
+                <span class="dropdown-title">Critical Incident Response</span>
+                <span class="dropdown-desc">First-response crisis support for communities</span>
+              </a>
+            </div>
+          </li>
+
+          <li class="nav-item" data-dropdown>
+            <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="menu-programs">
+              Programs &amp; Development
+              <svg class="nav-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="dropdown-menu" id="menu-programs">
+              <a class="dropdown-link" href="#taking-the-reins">
+                <span class="dropdown-title">Taking the Reins</span>
+                <span class="dropdown-desc">Structured equine-assisted curriculum &amp; partnerships</span>
+              </a>
+              <a class="dropdown-link" href="#programs">
+                <span class="dropdown-title">LPC Supervision &amp; Trainings</span>
+                <span class="dropdown-desc">LPC-A &amp; LPCS-Candidate supervision ($60/hr)</span>
+              </a>
+            </div>
+          </li>
+
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#team">Our Team</a></li>
+          <li class="nav-item"><a class="nav-link" href="#field-notes">Field Notes</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta">
+        <a class="header-phone" href="tel:+18434539985">(843) 453-9985</a>
+        <a class="btn btn-header" href="#contact">Schedule Inquiry</a>
+        <button class="mobile-menu-btn" type="button" id="mobile-open-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-header">
+      <span class="brand-name">Palmetto Counseling of Hartsville</span>
+      <button class="mobile-menu-btn" type="button" id="mobile-close-btn" aria-label="Close navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav-group">
+      <span class="mobile-nav-label">Personal &amp; Family Support</span>
+      <ul class="mobile-nav-links">
+        <li><a href="#personal-family">Personal &amp; Family Overview</a></li>
+        <li><a href="#services">Counseling Services</a></li>
+        <li><a href="#specialized">Specialized Services (EMDR, ADHD, Co-Parenting)</a></li>
+        <li><a href="#equine">Equine-Assisted Services</a></li>
+        <li><a href="#new-clients">New Clients: Before You Begin</a></li>
+      </ul>
+    </div>
+
+    <div class="mobile-nav-group">
+      <span class="mobile-nav-label">Organizational Support</span>
+      <ul class="mobile-nav-links">
+        <li><a href="#organizations">Organizations Overview</a></li>
+        <li><a href="#eap">Employee Assistance Programs (EAP)</a></li>
+        <li><a href="#critical-incident">Critical Incident Response Team</a></li>
+      </ul>
+    </div>
+
+    <div class="mobile-nav-group">
+      <span class="mobile-nav-label">Programs &amp; Practice</span>
+      <ul class="mobile-nav-links">
+        <li><a href="#taking-the-reins">Taking the Reins Program</a></li>
+        <li><a href="#programs">LPC Supervision &amp; Trainings</a></li>
+        <li><a href="#about">About Palmetto</a></li>
+        <li><a href="#team">Our Clinical Team</a></li>
+        <li><a href="#field-notes">Field Notes</a></li>
+        <li><a href="#contact">Contact &amp; Appointment Inquiry</a></li>
+      </ul>
+    </div>
+
+    <div class="btn-group" style="margin-top: 1.5rem;">
+      <a class="btn btn-lichen" href="tel:+18434539985">Call (843) 453-9985</a>
+      <a class="btn btn-outline-light" href="mailto:dlynn1110@gmail.com">Email Practice</a>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN CONTENT
+       ====================================================================== -->
+  <main id="main-content">
+
+    <!-- ====================================================================
+         01. HERO — THE LIVING LANDSCAPE
+         ==================================================================== -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="hero-media">
+        <img
+          src="https://images.pexels.com/photos/41282717/pexels-photo-41282717.jpeg?auto=compress&cs=tinysrgb&w=1920"
+          alt="Sunlit woodland pathway lined with tall trees representing the serene 30-acre setting outside Hartsville, South Carolina"
+          fetchpriority="high"
+          width="1920"
+          height="1280"
+          onerror="this.style.display='none'">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <!-- Custom Topographic Contour Illustration Overlay -->
+      <svg class="hero-topo-overlay" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-80 240C180 140 340 310 610 250C880 190 1090 90 1520 210" stroke="#F2F0E7" stroke-width="1.2"/>
+        <path d="M-60 320C210 220 380 390 650 320C920 250 1120 170 1510 285" stroke="#D4DF82" stroke-width="1.1"/>
+        <path d="M-90 420C190 340 420 470 710 400C1000 330 1180 260 1520 360" stroke="#F2F0E7" stroke-width="1"/>
+        <path d="M-40 540C240 460 470 590 770 510C1070 430 1230 380 1500 470" stroke="#B87559" stroke-width="1.1"/>
+      </svg>
+
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow" style="color: var(--lichen);">Hartsville, South Carolina · 30 Private Acres</span>
+            <h1 class="hero-title" id="hero-heading">
+              A quiet place to <em>find your footing</em> and move forward.
+            </h1>
+            <p class="hero-copy">
+              Palmetto Counseling of Hartsville offers grounded, licensed mental-health counseling for children, adolescents, adults, families, and organizations—blending traditional office therapy with specialized approaches on a serene private landscape 15 minutes from downtown Hartsville.
+            </p>
+            <div class="btn-group">
+              <a class="btn btn-lichen" href="#support-navigator">Where should we direct you?</a>
+              <a class="btn btn-outline-light" href="#contact">Schedule an Initial Appointment</a>
+            </div>
+
+            <div class="hero-meta-strip">
+              <div class="hero-meta-item">
+                <strong>Location</strong>
+                5003 Una Road, Hartsville, SC 29550
+              </div>
+              <div class="hero-meta-item">
+                <strong>Appointments</strong>
+                By Appointment Only · (843) 453-9985
+              </div>
+              <div class="hero-meta-item">
+                <strong>Insurance</strong>
+                Most Major Managed Care &amp; Medicaid
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-aside">
+            <figure class="hero-inset-frame">
+              <img
+                src="https://images.pexels.com/photos/16269015/pexels-photo-16269015.jpeg?auto=format&fit=crop&auto=compress&cs=tinysrgb&w=800"
+                alt="Sunlit counseling armchair beside large windows and greenery representing calm office-based therapy"
+                width="800"
+                height="1000"
+                onerror="this.style.display='none'">
+              <figcaption class="hero-inset-caption">
+                <strong>The Living Landscape</strong>
+                Traditional office counseling and optional outdoor or equine-assisted sessions in one private setting.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- Organic Curved Transition into Soft Chalk -->
+      <div class="hero-bottom-curve" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" fill="none" preserveAspectRatio="none">
+          <path d="M0 90V36C260 88 540 2 860 32C1120 56 1310 24 1440 10V90H0Z" fill="#F2F0E7"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         02. SUPPORT NAVIGATOR — "Where should we direct you?" (COMMAND 21)
+         ==================================================================== -->
+    <section class="section navigator-section bg-chalk" id="support-navigator" aria-labelledby="navigator-heading">
+      <div class="container">
+        <div class="navigator-shell reveal">
+          <!-- Subtle Topographic Contour Accent -->
+          <svg class="navigator-topo" viewBox="0 0 400 320" fill="none" aria-hidden="true">
+            <path d="M30 40C130 10 210 90 310 60C360 45 385 20 400 10" stroke="#19362F" stroke-width="1.4"/>
+            <path d="M10 105C120 75 215 155 320 120C365 105 390 85 405 70" stroke="#B87559" stroke-width="1.4"/>
+            <path d="M0 175C110 150 225 220 335 180C375 165 395 150 410 135" stroke="#19362F" stroke-width="1.2"/>
+            <path d="M25 245C135 220 240 285 350 245" stroke="#19362F" stroke-width="1"/>
+          </svg>
+
+          <div class="navigator-header">
+            <span class="eyebrow">Support Navigator</span>
+            <h2 id="navigator-heading">Where should we direct you?</h2>
+            <p class="lead" style="margin-bottom: 0;">
+              Select the pathway that best reflects why you are visiting today. We will guide you directly to the relevant services, arrangements, and contact details.
+            </p>
+          </div>
+
+          <div class="journey-tabs" role="tablist" aria-label="Visitor pathways">
+            <button class="journey-tab" type="button" role="tab" id="tab-personal" aria-selected="true" aria-controls="panel-personal">
+              <span class="journey-tab-num">Pathway 01</span>
+              <span class="journey-tab-title">Personal &amp; Family Support</span>
+              <span class="journey-tab-sub">Individuals, children, teens, couples &amp; families seeking counseling.</span>
+            </button>
+            <button class="journey-tab" type="button" role="tab" id="tab-org" aria-selected="false" aria-controls="panel-org">
+              <span class="journey-tab-num">Pathway 02</span>
+              <span class="journey-tab-title">Organizational Support</span>
+              <span class="journey-tab-sub">Employers, schools, EAP participants &amp; community crisis response.</span>
+            </button>
+            <button class="journey-tab" type="button" role="tab" id="tab-prof" aria-selected="false" aria-controls="panel-prof">
+              <span class="journey-tab-num">Pathway 03</span>
+              <span class="journey-tab-title">Programs &amp; Professional Development</span>
+              <span class="journey-tab-sub">LPC supervision, equine trainings &amp; Taking the Reins partnerships.</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: Personal & Family -->
+          <div class="navigator-panel is-active" id="panel-personal" role="tabpanel" aria-labelledby="tab-personal">
+            <div>
+              <h3>Support for individuals, parents, and families</h3>
+              <p>
+                Whether you are navigating stress, trauma, family transitions, ADHD, or behavioral concerns, our licensed counselors offer both traditional office therapy and specialized modalities including EMDR and optional equine-assisted sessions.
+              </p>
+              <ul class="navigator-links-list">
+                <li><a href="#services">Counseling Services <span aria-hidden="true">&rarr;</span></a></li>
+                <li><a href="#specialized">EMDR &amp; Specialized Care <span aria-hidden="true">&rarr;</span></a></li>
+                <li><a href="#equine">Equine-Assisted Services <span aria-hidden="true">&rarr;</span></a></li>
+                <li><a href="#new-clients">Insurance &amp; First Visit <span aria-hidden="true">&rarr;</span></a></li>
+              </ul>
+              <div class="btn-group">
+                <a class="btn btn-primary" href="tel:+18434539985">Call On-Call Clinician: (843) 453-9985</a>
+                <a class="btn btn-outline" href="#personal-family">Explore Personal Care</a>
+              </div>
+            </div>
+            <div class="navigator-visual">
+              <img
+                src="https://images.pexels.com/photos/5336964/pexels-photo-5336964.jpeg?auto=compress&cs=tinysrgb&w=900"
+                alt="Counselor listening attentively to a client during a supportive one-on-one therapy session"
+                loading="lazy"
+                width="900"
+                height="620"
+                onerror="this.style.display='none'">
+            </div>
+          </div>
+
+          <!-- Panel 2: Organizations -->
+          <div class="navigator-panel" id="panel-org" role="tabpanel" aria-labelledby="tab-org">
+            <div>
+              <h3>Workplace wellbeing, EAP, and crisis stabilization</h3>
+              <p>
+                We partner with schools, municipalities, and regional employers through Employee Assistance Programs, First Response Critical Incident support, workshops, and on- or off-site teambuilding. Eligible employees may schedule directly without going through HR.
+              </p>
+              <ul class="navigator-links-list">
+                <li><a href="#eap">Employee Assistance (EAP) <span aria-hidden="true">&rarr;</span></a></li>
+                <li><a href="#critical-incident">Critical Incident Response <span aria-hidden="true">&rarr;</span></a></li>
+                <li><a href="#organizations">Workshops &amp; Teambuilding <span aria-hidden="true">&rarr;</span></a></li>
+                <li><a href="#contact">Request Employer Proposal <span aria-hidden="true">&rarr;</span></a></li>
+              </ul>
+              <div class="btn-group">
+                <a class="btn btn-primary" href="#eap">Check Eligible EAP Plans</a>
+                <a class="btn btn-outline" href="mailto:dlynn1110@gmail.com?subject=Organizational%20Services%20Inquiry">Email for Proposal</a>
+              </div>
+            </div>
+            <div class="navigator-visual">
+              <img
+                src="https://images.pexels.com/photos/18999158/pexels-photo-18999158.jpeg?auto=compress&cs=tinysrgb&w=900"
+                alt="Organizational team collaborating during a workplace consultation and wellbeing workshop"
+                loading="lazy"
+                width="900"
+                height="620"
+                onerror="this.style.display='none'">
+            </div>
+          </div>
+
+          <!-- Panel 3: Programs & Professional Development -->
+          <div class="navigator-panel" id="panel-prof" role="tabpanel" aria-labelledby="tab-prof">
+            <div>
+              <h3>Clinical supervision, trainings, and Taking the Reins</h3>
+              <p>
+                Debby Alexander, LPCS provides individual supervision for LPC-A and LPCS candidates ($60/hour), periodic trainings on equine-assisted therapeutic activities, and institutional partnership pathways through the Taking the Reins program.
+              </p>
+              <ul class="navigator-links-list">
+                <li><a href="#taking-the-reins">Taking the Reins Program <span aria-hidden="true">&rarr;</span></a></li>
+                <li><a href="#programs">LPC-A &amp; LPCS Supervision <span aria-hidden="true">&rarr;</span></a></li>
+                <li><a href="#programs">Private Equine Trainings <span aria-hidden="true">&rarr;</span></a></li>
+                <li><a href="#team">Supervisor Credentials <span aria-hidden="true">&rarr;</span></a></li>
+              </ul>
+              <div class="btn-group">
+                <a class="btn btn-primary" href="#programs">View Supervision Details</a>
+                <a class="btn btn-outline" href="#taking-the-reins">Explore Taking the Reins</a>
+              </div>
+            </div>
+            <div class="navigator-visual">
+              <img
+                src="https://images.pexels.com/photos/5699516/pexels-photo-5699516.jpeg?auto=compress&cs=tinysrgb&w=900"
+                alt="Counselor desk with clinical notebook, pen, and coffee representing LPC supervision and professional study"
+                loading="lazy"
+                width="900"
+                height="620"
+                onerror="this.style.display='none'">
+            </div>
+          </div>
+
+          <p class="navigator-privacy-note">
+            This navigator is for orientation only and does not collect clinical or personal health information.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         03. ABOUT PALMETTO — THE 30-ACRE SETTING & CLINICAL FOUNDATION
+         ==================================================================== -->
+    <section class="section bg-chalk" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-collage reveal">
+            <div class="about-badge">
+              <strong>30 Acres</strong>
+              <span>Private, quiet grounds within 15 minutes of downtown Hartsville, SC.</span>
+            </div>
+            <div class="about-photo-main">
+              <img
+                src="https://images.pexels.com/photos/34572484/pexels-photo-34572484.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                alt="Sunlit trees across a quiet open meadow representing Palmetto Counseling's 30-acre private setting"
+                loading="lazy"
+                width="1000"
+                height="1200"
+                onerror="this.style.display='none'">
+            </div>
+            <div class="about-photo-overlap">
+              <img
+                src="https://images.pexels.com/photos/15992211/pexels-photo-15992211.jpeg?auto=compress&cs=tinysrgb&w=800"
+                alt="Warm, quiet counseling armchair next to a wooden side table and potted plant"
+                loading="lazy"
+                width="750"
+                height="640"
+                onerror="this.style.display='none'">
+            </div>
+            <p class="caption-note">Editorial landscape and office imagery illustrating our calm setting; not photographs of actual clients or staff.</p>
+          </div>
+
+          <div class="reveal">
+            <span class="eyebrow">About Palmetto Counseling</span>
+            <h2 id="about-heading">Grounded clinical care in a serene, private setting.</h2>
+            <p class="lead">
+              Located at 5003 Una Road just outside Hartsville, Palmetto Counseling offers a calm alternative to clinical waiting rooms—allowing clients to engage in traditional office therapy or specialized outdoor approaches in one private location.
+            </p>
+            <p>
+              All clinicians hold Master’s degrees in Mental Health Counseling or related fields and maintain licensure as Licensed Professional Counselors (LPC) or Licensed Professional Counselor Associates (LPC-A) through the South Carolina Labor and Licensing Board, alongside National Board of Certified Counselors (NBCC) credentials.
+            </p>
+
+            <div class="editorial-pillars">
+              <div class="editorial-pillar">
+                <h3>Master’s-Level Licensed Care</h3>
+                <p>Four dedicated on-site counselors who maintain active continuing education and professional memberships to deliver thoughtful, evidence-informed care.</p>
+              </div>
+              <div class="editorial-pillar">
+                <h3>Traditional &amp; Alternative Pathways</h3>
+                <p>Grounded primarily in Cognitive-Behavioral Therapy (CBT) and Solution-Focused techniques, with specialized training in Trauma-Focused CBT, EMDR, Addictions Counseling, and Equine-Assisted Psychotherapy.</p>
+              </div>
+              <div class="editorial-pillar">
+                <h3>Accessible Community Roots</h3>
+                <p>In-network with most major managed care insurance providers including Medicaid, with a sliding fee scale available when out-of-network.</p>
+              </div>
+            </div>
+
+            <div class="btn-group">
+              <a class="btn btn-primary" href="#team">Meet Our Clinical Team</a>
+              <a class="btn btn-outline" href="#new-clients">How First Visits Work</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organic Transition to Warm Chalk -->
+    <div class="organic-divider bg-chalk" aria-hidden="true">
+      <svg viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none">
+        <path d="M0 80V28C320 76 680 4 1020 38C1220 58 1350 40 1440 24V80H0Z" fill="#E8E4D6"/>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         04. PERSONAL & FAMILY SUPPORT + CORE SERVICES
+         ==================================================================== -->
+    <section class="section bg-chalk-warm" id="personal-family" aria-labelledby="personal-heading">
+      <div class="container">
+        <div class="services-intro-band reveal">
+          <div>
+            <span class="eyebrow">Personal &amp; Family Support</span>
+            <h2 id="personal-heading">Tailored counseling for children, adolescents, adults, and families.</h2>
+          </div>
+          <p class="lead" style="margin-bottom: 0;">
+            Every person arrives with a different story and pace. We combine established clinical approaches with a calm, human-centered environment to support meaningful, lasting change.
+          </p>
+        </div>
+
+        <figure class="services-panoramic reveal" style="margin-inline: 0;">
+          <img
+            src="https://images.pexels.com/photos/40906271/pexels-photo-40906271.jpeg?auto=compress&cs=tinysrgb&w=1400"
+            alt="Family walking peacefully together beneath mature trees representing personal and family counseling support"
+            loading="lazy"
+            width="1400"
+            height="650"
+            onerror="this.style.display='none'">
+          <figcaption class="services-panoramic-overlay">
+            <p><strong>Flexible Formats:</strong> Individual, family, and group counseling—in traditional private offices, with optional equine-assisted activities available upon request.</p>
+          </figcaption>
+        </figure>
+
+        <!-- Core Services Directory -->
+        <div class="service-directory" id="services">
+          <div class="service-index-sticky reveal">
+            <span class="eyebrow">Counseling Services</span>
+            <h3>Clinical approaches tailored to your goals.</h3>
+            <p>
+              Our practitioners primarily utilize Cognitive-Behavioral (CBT) and Solution-Focused techniques, drawing on additional certifications in trauma, addictions, and behavioral interventions where clinically appropriate.
+            </p>
+            <div class="btn-group" style="margin-top: 1.5rem;">
+              <a class="btn btn-primary" href="#contact">Inquire About Services</a>
+              <a class="btn btn-outline" href="#specialized">View Specialized Programs</a>
+            </div>
+          </div>
+
+          <div class="service-rows reveal" role="region" aria-label="Core counseling services list">
+            <div class="service-row">
+              <button class="service-row-trigger" type="button" aria-expanded="true" aria-controls="srv-1">
+                <span class="service-row-title">Individual, Family &amp; Group Therapy</span>
+                <span class="service-row-tag">All Ages</span>
+                <span class="service-row-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="service-row-body" id="srv-1">
+                <p>Confidential counseling for children, adolescents, adults, and families navigating life transitions, emotional distress, grief, relationship strain, or mood concerns. Sessions focus on practical coping skills, clarity, and healthier family patterns.</p>
+                <div class="service-meta-line">
+                  <span>Primary Modalities: CBT &amp; Solution-Focused</span>
+                  <span>Setting: Private Office or Equine-Assisted Option</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-row">
+              <button class="service-row-trigger" type="button" aria-expanded="false" aria-controls="srv-2">
+                <span class="service-row-title">Behavioral Interventions (Addictive &amp; High-Risk Behaviors)</span>
+                <span class="service-row-tag">Certified Care</span>
+                <span class="service-row-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="service-row-body" id="srv-2" hidden>
+                <p>Structured, compassionate intervention and counseling support for individuals and families addressing substance use, addictive patterns, or high-risk behaviors—delivered by Licensed and Certified Addictions Counselors.</p>
+                <div class="service-meta-line">
+                  <span>Qualifications: LAC &amp; CAC Clinicians on Site</span>
+                  <span>Contact: (843) 453-9985</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-row">
+              <button class="service-row-trigger" type="button" aria-expanded="false" aria-controls="srv-3">
+                <span class="service-row-title">Sensory &amp; Behavior Modification / Behavior Therapy</span>
+                <span class="service-row-tag">Youth &amp; Families</span>
+                <span class="service-row-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="service-row-body" id="srv-3" hidden>
+                <p>Practical behavioral strategies and sensory-informed support designed to help children, adolescents, and caregivers build steadier daily routines, emotional regulation, and constructive responses at home and school.</p>
+                <div class="service-meta-line">
+                  <span>Intended For: Children, Adolescents &amp; Parents</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-row">
+              <button class="service-row-trigger" type="button" aria-expanded="false" aria-controls="srv-4">
+                <span class="service-row-title">Biopsychosocial Assessments</span>
+                <span class="service-row-tag">Clinical Evaluation</span>
+                <span class="service-row-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="service-row-body" id="srv-4" hidden>
+                <p>Comprehensive clinical assessments examining biological, psychological, and social factors to guide thoughtful treatment planning and appropriate care recommendations.</p>
+                <div class="service-meta-line">
+                  <span>Provided By: Master’s-Level LPC / LPC-A Clinicians</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-row">
+              <button class="service-row-trigger" type="button" aria-expanded="false" aria-controls="srv-5">
+                <span class="service-row-title">Trauma-Informed Care &amp; Trauma-Focused CBT</span>
+                <span class="service-row-tag">Specialized Training</span>
+                <span class="service-row-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="service-row-body" id="srv-5" hidden>
+                <p>Specialized trauma support delivered by Certified Trauma Professionals and clinicians trained in Trauma-Focused CBT and EMDR, helping clients process overwhelming experiences safely at a grounded pace.</p>
+                <div class="service-meta-line">
+                  <span>Credentials: CTP, Trauma-Focused CBT &amp; EMDR Trained</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organic Transition: Personal & Family (Warm Chalk) -> Specialized Services (Soft Chalk) -->
+    <div class="organic-divider bg-chalk-warm" aria-hidden="true">
+      <svg viewBox="0 0 1440 86" fill="none" preserveAspectRatio="none">
+        <path d="M0 86V42C300 4 660 72 1040 28C1230 6 1360 22 1440 36V86H0Z" fill="#F2F0E7"/>
+        <path d="M0 34C305 -4 665 64 1045 20C1232 -2 1362 14 1440 28" stroke="#19362F" stroke-width="1.15" opacity="0.16"/>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         05. SPECIALIZED SERVICES (EMDR, Co-Parenting, ADHD, Addiction)
+         ==================================================================== -->
+    <section class="section bg-chalk" id="specialized" aria-labelledby="specialized-heading">
+      <div class="container">
+        <div style="max-width: 64ch; margin-bottom: clamp(2.5rem, 5vw, 4rem);" class="reveal">
+          <span class="eyebrow">Specialized Clinical Services</span>
+          <h2 id="specialized-heading">Focused care for trauma, families, attention, and recovery.</h2>
+          <p class="lead">
+            Beyond general counseling, our clinicians hold advanced training in structured modalities tailored to specific life challenges.
+          </p>
+        </div>
+
+        <!-- EMDR Therapy Spread -->
+        <article class="specialized-spread reveal" id="emdr" aria-labelledby="emdr-heading">
+          <div class="specialized-media">
+            <div class="specialized-media-frame arch-crop">
+              <img
+                src="https://images.pexels.com/photos/9065249/pexels-photo-9065249.jpeg?auto=compress&cs=tinysrgb&w=900"
+                alt="Counselor speaking calmly with a client during a focused individual therapy session"
+                loading="lazy"
+                width="900"
+                height="765"
+                onerror="this.style.display='none'">
+            </div>
+          </div>
+          <div>
+            <span class="eyebrow">Trauma &amp; Acute Stress</span>
+            <h3 id="emdr-heading">EMDR Therapy</h3>
+            <p>
+              Eye Movement Desensitization and Reprocessing (EMDR) is an evidence-based psychotherapy modality used to support recovery from trauma-related disorders, PTSD, complicated trauma, acute stress, mood concerns, and acute crisis situations.
+            </p>
+            <p>
+              Using structured phases and bilateral stimulation, EMDR helps reduce the emotional distress attached to painful memories and strengthen healthier, more adaptive beliefs.
+            </p>
+            <ul class="detail-list">
+              <li><strong>Clinicians</strong><span>Three EMDR-trained clinicians currently offer EMDR services on site.</span></li>
+              <li><strong>Direct Inquiries</strong><span>Debby Alexander <a href="tel:+18434539985">(843) 453-9985</a> or Jill Kelley <a href="tel:+18433074762">(843) 307-4762</a>.</span></li>
+            </ul>
+            <a class="btn btn-primary" href="#contact">Inquire About EMDR</a>
+          </div>
+        </article>
+
+        <!-- Co-Parenting Boot Camp Spread -->
+        <article class="specialized-spread is-reversed reveal" id="co-parenting" aria-labelledby="coparenting-heading">
+          <div class="specialized-media">
+            <div class="specialized-media-frame leaf-crop">
+              <img
+                src="https://images.pexels.com/photos/6595043/pexels-photo-6595043.jpeg?auto=compress&cs=tinysrgb&w=900"
+                alt="Parent and child sharing a warm, attentive conversation at home"
+                loading="lazy"
+                width="900"
+                height="765"
+                onerror="this.style.display='none'">
+            </div>
+          </div>
+          <div>
+            <span class="eyebrow">Structured Family Program</span>
+            <h3 id="coparenting-heading">Co-Parenting Boot Camp</h3>
+            <p>
+              A focused, experiential program designed to help separated, divorced, or blended-family co-parents build steadier communication, clearer boundaries, and child-centered decision-making.
+            </p>
+            <ul class="detail-list">
+              <li><strong>Format</strong><span>5 structured sessions utilizing an equine-assisted experiential format.</span></li>
+              <li><strong>Published Fee</strong><span>$750 up front (written completion documentation provided if needed).</span></li>
+              <li><strong>Curriculum</strong><span>Detailed session curriculum available upon request prior to enrollment.</span></li>
+            </ul>
+            <a class="btn btn-outline" href="mailto:dlynn1110@gmail.com?subject=Co-Parenting%20Boot%20Camp%20Inquiry">Request Boot Camp Details</a>
+          </div>
+        </article>
+
+        <!-- ADHD Consultation & Addiction Intervention Duo -->
+        <div class="specialized-duo reveal">
+          <article class="editorial-feature-panel" id="adhd">
+            <div>
+              <span class="eyebrow">Youth, Parents &amp; Adults</span>
+              <h3>ADHD Consultation</h3>
+              <p>
+                Practical consultation and behavioral guidance for individuals and families navigating attention, executive functioning, and school or workplace routines—informed by an ADHD Clinical Service Provider with background experience in South Carolina public schools and clinical practice.
+              </p>
+            </div>
+            <div class="btn-group" style="margin-top: 1.25rem;">
+              <a class="btn btn-primary" href="#contact">Schedule ADHD Consultation</a>
+            </div>
+          </article>
+
+          <article class="editorial-feature-panel clay-accent" id="addiction">
+            <div>
+              <span class="eyebrow">Licensed &amp; Certified Care</span>
+              <h3>Addiction Intervention Services</h3>
+              <p>
+                Supportive, clinically grounded counseling and behavioral intervention for individuals and families impacted by substance use or addictive behaviors, provided by Licensed Addictions Counselors (LAC) and Certified Addictions Counselors (CAC).
+              </p>
+            </div>
+            <div class="btn-group" style="margin-top: 1.25rem;">
+              <a class="btn btn-clay" href="tel:+18434539985">Call (843) 453-9985</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organic Transition into Equine-Assisted Services (Warm Chalk) -->
+    <div class="organic-divider bg-chalk" aria-hidden="true">
+      <svg viewBox="0 0 1440 86" fill="none" preserveAspectRatio="none">
+        <path d="M0 86V38C260 6 580 74 940 34C1180 8 1340 28 1440 44V86H0Z" fill="#E8E4D6"/>
+        <path d="M0 30C270 0 585 66 945 26C1185 0 1345 20 1440 36" stroke="#B87559" stroke-width="1.2" opacity="0.32"/>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         06. EQUINE-ASSISTED SERVICES (Exclusive Equine Photography Zone)
+         ==================================================================== -->
+    <section class="section equine-section" id="equine" aria-labelledby="equine-heading">
+      <div class="container">
+        <div class="equine-layout">
+          <div class="equine-composition reveal">
+            <div class="equine-primary-photo">
+              <img
+                src="https://images.pexels.com/photos/37638210/pexels-photo-37638210.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                alt="Two calm horses grazing peacefully in a green pasture representing equine-assisted therapeutic services"
+                loading="lazy"
+                width="1000"
+                height="1050"
+                onerror="this.style.display='none'">
+            </div>
+            <p class="caption-note">Equine-assisted sessions take place on the same 30-acre property in partnership with Equine Intervention, LLC.</p>
+          </div>
+
+          <div class="reveal">
+            <span class="eyebrow">Optional Specialized Modality</span>
+            <h2 id="equine-heading">Equine-Assisted Services</h2>
+            <p class="lead">
+              Equine-assisted therapy is offered in partnership with <strong>Equine Intervention, LLC</strong> and may be incorporated into any of our counseling services upon request.
+            </p>
+            <p>
+              Because our offices and outdoor grounds share the same 30-acre property outside Hartsville, clients can seamlessly choose traditional office sessions, equine-assisted activities, or a thoughtful combination of both—always grounded in licensed mental-health care.
+            </p>
+
+            <div class="equine-credential-pills" aria-label="Equine-assisted certifications and training organizations">
+              <span class="pill">EAGALA Certified / Trained</span>
+              <span class="pill">OK Corral Series Certified</span>
+              <span class="pill">Natural Lifemanship Institute</span>
+            </div>
+
+            <p style="font-size: 0.94rem; color: var(--graphite-muted);">
+              Practitioners providing equine-assisted services are certified or trained in this modality through EAGALA, the OK Corral Series, or the Natural Lifemanship Institute.
+            </p>
+
+            <div class="btn-group" style="margin-top: 1.5rem;">
+              <a class="btn btn-primary" href="#contact">Ask About Equine-Assisted Care</a>
+              <a class="btn btn-outline" href="https://www.equineintervention.com" target="_blank" rel="noopener noreferrer">Visit Equine Intervention, LLC &#8599;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organic Transition into Deep Cypress (Organizational Support) -->
+    <div class="organic-divider bg-chalk-warm" aria-hidden="true">
+      <svg viewBox="0 0 1440 88" fill="none" preserveAspectRatio="none">
+        <path d="M0 88V24C340 82 720 6 1080 42C1260 60 1370 44 1440 28V88H0Z" fill="#19362F"/>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         07. ORGANIZATIONS — EAP, CRITICAL INCIDENT RESPONSE & WORKSHOPS
+         ==================================================================== -->
+    <section class="section bg-cypress" id="organizations" aria-labelledby="org-heading">
+      <div class="container">
+        <div class="org-header-grid reveal">
+          <div>
+            <span class="eyebrow">Organizational Support</span>
+            <h2 id="org-heading">Steadying workplaces, schools, and community teams.</h2>
+          </div>
+          <p class="lead" style="margin-bottom: 0;">
+            Palmetto Counseling partners with regional employers, school districts, and community organizations through confidential Employee Assistance Programs, Critical Incident Response, consultation, workshops, and on- or off-site teambuilding.
+          </p>
+        </div>
+
+        <!-- EAP Dedicated Experience with Employer vs. Employee Pathway Toggle -->
+        <div id="eap" class="reveal">
+          <div class="org-pathway-toggle" role="tablist" aria-label="EAP audience pathways">
+            <button class="org-toggle-btn" type="button" role="tab" id="org-tab-employee" aria-selected="true" aria-controls="org-panel-employee">
+              For Eligible Employees &amp; Dependents
+            </button>
+            <button class="org-toggle-btn" type="button" role="tab" id="org-tab-employer" aria-selected="false" aria-controls="org-panel-employer">
+              For Employers &amp; HR Leaders
+            </button>
+          </div>
+
+          <!-- Eligible Employee Panel -->
+          <div class="org-panel is-active" id="org-panel-employee" role="tabpanel" aria-labelledby="org-tab-employee">
+            <div>
+              <h3>Confidential EAP counseling—without going through HR.</h3>
+              <p>
+                Palmetto Counseling currently provides Employee Assistance Program (EAP) counseling services for any employee or dependent of an employee of the participating organizations listed below.
+              </p>
+              <p>
+                <strong>Direct Scheduling:</strong> Eligible employees and dependents do <em>not</em> need to go through their HR department to schedule. You may contact Palmetto Counseling directly by phone or email.
+              </p>
+              <div class="btn-group" style="margin-top: 1.5rem;">
+                <a class="btn btn-lichen" href="tel:+18434539985">Schedule Directly: (843) 453-9985</a>
+                <a class="btn btn-outline-light" href="mailto:dlynn1110@gmail.com?subject=EAP%20Appointment%20Inquiry">Email for EAP Scheduling</a>
+              </div>
+            </div>
+
+            <div>
+              <h4 style="color: var(--lichen); font-family: var(--font-sans); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem;">Published Participating EAP Partners</h4>
+              <ul class="eap-partners-list">
+                <li class="eap-partner-item">
+                  <span><strong>City of Hartsville</strong><br><small style="opacity: 0.8;">Employees &amp; eligible dependents</small></span>
+                  <span class="eap-visits">6 Visits</span>
+                </li>
+                <li class="eap-partner-item">
+                  <span><strong>Darlington County School District</strong><br><small style="opacity: 0.8;">Employees &amp; eligible dependents</small></span>
+                  <span class="eap-visits">5 Visits</span>
+                </li>
+                <li class="eap-partner-item">
+                  <span><strong>SC Governor’s School for Science and Mathematics</strong><br><small style="opacity: 0.8;">Employees &amp; eligible dependents</small></span>
+                  <span class="eap-visits">5 Visits</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Employer Proposal Panel -->
+          <div class="org-panel" id="org-panel-employer" role="tabpanel" aria-labelledby="org-tab-employer">
+            <div>
+              <h3>Establish a local, responsive EAP for your organization.</h3>
+              <p>
+                Businesses, municipalities, and schools interested in offering Employee Assistance Program counseling, on- or off-site teambuilding, or customized wellness workshops can reach out directly to Debby Alexander for a tailored proposal.
+              </p>
+              <div class="equine-credential-pills">
+                <span class="pill">Employee Assistance Programs</span>
+                <span class="pill">On- or Off-Site Teambuilding</span>
+                <span class="pill">Stress Management &amp; Wellness Workshops</span>
+                <span class="pill">Speaking &amp; Consultation</span>
+              </div>
+              <div class="btn-group" style="margin-top: 1.5rem;">
+                <a class="btn btn-lichen" href="mailto:dlynn1110@gmail.com?subject=EAP%20%26%20Organizational%20Proposal%20Request">Request an EAP Proposal</a>
+                <a class="btn btn-outline-light" href="tel:+18434539985">Call Debby Alexander: (843) 453-9985</a>
+              </div>
+            </div>
+
+            <div style="background: rgba(242, 240, 231, 0.07); padding: 1.75rem; border-radius: var(--radius-md); border: 1px solid rgba(242, 240, 231, 0.16);">
+              <h4 style="color: var(--lichen); margin-bottom: 0.65rem;">Workshop &amp; Training Topics</h4>
+              <p style="font-size: 0.92rem; opacity: 0.88; margin-bottom: 0.85rem;">
+                We offer speaking engagements, consultations, workshops, and staff trainings tailored to your workplace needs, including:
+              </p>
+              <ul style="margin: 0; padding-left: 1.15rem; font-size: 0.92rem; opacity: 0.9; display: grid; gap: 0.4rem;">
+                <li>Prevention &amp; Current Behavioral Health Trends</li>
+                <li>Workplace Stress Management &amp; Wellness</li>
+                <li>Team Cohesion &amp; Communication (On or Off Site)</li>
+                <li>Organizational Crisis Preparedness &amp; Support</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Critical Incident Response Team -->
+        <div class="cir-block reveal" id="critical-incident">
+          <div class="cir-photo">
+            <img
+              src="https://images.pexels.com/photos/5711168/pexels-photo-5711168.jpeg?auto=compress&cs=tinysrgb&w=1000"
+              alt="Supportive group seated in a circle during a guided debriefing and crisis stabilization session"
+              loading="lazy"
+              width="1000"
+              height="800"
+              onerror="this.style.display='none'">
+          </div>
+          <div>
+            <span class="eyebrow">First Response Crisis Intervention</span>
+            <h3>Critical Incident Response Team</h3>
+            <p>
+              Traumatic events—including natural disasters, the death of a loved one or co-worker, or school and workplace violence—can create immediate psychological and emotional distress, placing individuals at risk for acute stress disorder, adjustment disorders, or PTSD.
+            </p>
+            <p>
+              Our Crisis Intervention Team responds to schools, businesses, and community partners following traumatic incidents. We work alongside leadership to identify high-risk and immediate needs, stabilize the organization, and facilitate an ongoing support plan for those who need continued care.
+            </p>
+            <div class="btn-group" style="margin-top: 1.5rem;">
+              <a class="btn btn-lichen" href="tel:+18434539985">Immediate Crisis Team Contact: (843) 453-9985</a>
+              <a class="btn btn-outline-light" href="#contact">Organizational Inquiry</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organic Transition back to Soft Chalk -->
+    <div class="organic-divider bg-cypress" aria-hidden="true">
+      <svg viewBox="0 0 1440 84" fill="none" preserveAspectRatio="none">
+        <path d="M0 84V34C280 82 620 4 980 38C1210 60 1350 32 1440 16V84H0Z" fill="#F2F0E7"/>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         08. PROGRAMS & PROFESSIONAL DEVELOPMENT + TAKING THE REINS
+         ==================================================================== -->
+    <section class="section bg-chalk" id="programs" aria-labelledby="programs-heading">
+      <div class="container">
+        <div style="max-width: 64ch; margin-bottom: clamp(2.5rem, 5vw, 4rem);" class="reveal">
+          <span class="eyebrow">Programs &amp; Professional Development</span>
+          <h2 id="programs-heading">Structured community programs and clinical mentorship.</h2>
+          <p class="lead">
+            Extending our commitment beyond individual therapy through structured equine-assisted programming, clinical licensure supervision, and professional trainings.
+          </p>
+        </div>
+
+        <!-- Distinctive Showcase: Taking the Reins -->
+        <article class="taking-reins-band reveal" id="taking-the-reins" aria-labelledby="reins-heading">
+          <div class="taking-reins-media">
+            <img
+              src="https://images.pexels.com/photos/35415520/pexels-photo-35415520.jpeg?auto=compress&cs=tinysrgb&w=1000"
+              alt="Peaceful horse in a sunlit green meadow representing the Taking the Reins equine-assisted program"
+              loading="lazy"
+              width="1000"
+              height="900"
+              onerror="this.style.display='none'">
+          </div>
+          <div class="taking-reins-content">
+            <span class="eyebrow">Featured Program</span>
+            <h3 id="reins-heading">Taking the Reins Program</h3>
+            <p>
+              <strong>Taking the Reins</strong> is a specialized equine-assisted program offered through Palmetto Counseling of Hartsville in collaboration with our equine-assisted services team, designed for institutional, school, and community partnerships.
+            </p>
+            <p>
+              Built around structured, experiential ground-based sessions, Taking the Reins invites participants to practice communication, personal responsibility, boundaries, and steady decision-making in an engaging outdoor learning environment.
+            </p>
+            <ul class="detail-list">
+              <li><strong>Program Tracks</strong><span>Curriculum structure, track options, target participant groups, and session durations are provided directly upon institutional or community inquiry.</span></li>
+              <li><strong>Partnerships</strong><span>Open to schools, youth-serving organizations, and community agencies interested in structured programming.</span></li>
+              <li><strong>Program Contact</strong><span>Debby Alexander · <a href="tel:+18434539985">(843) 453-9985</a> · <a href="mailto:dlynn1110@gmail.com">dlynn1110@gmail.com</a></span></li>
+            </ul>
+            <div class="btn-group">
+              <a class="btn btn-clay" href="mailto:dlynn1110@gmail.com?subject=Taking%20the%20Reins%20Curriculum%20%26%20Partnership%20Inquiry">Request Program Curriculum</a>
+              <a class="btn btn-outline" href="#contact">Inquire About Partnerships</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- LPC Supervision & Equine-Assisted Trainings -->
+        <div class="supervision-grid reveal">
+          <div>
+            <span class="eyebrow">Clinical Licensure Supervision</span>
+            <h3>LPC-A &amp; LPCS-Candidate Supervision</h3>
+            <p>
+              Clinical supervision for Licensed Professional Counselor Associates (LPC-A) and Licensed Professional Counselor Supervisor Candidates (LPCS-Candidate) is provided by <strong>Debby Alexander, MS, LPC, LPCS</strong>.
+            </p>
+            <div class="fee-callout">
+              <strong>$60 / hour</strong>
+              <span>Published supervision rate</span>
+            </div>
+            <p style="font-size: 0.94rem; color: var(--graphite-muted);">
+              Debby brings experience across public school education, private practice, and outpatient treatment settings, with a primary theoretical foundation in CBT, EMDR, and equine-assisted therapeutic activities.
+            </p>
+          </div>
+
+          <div class="editorial-feature-panel">
+            <div>
+              <span class="eyebrow">Professional Trainings</span>
+              <h3>Equine-Assisted Therapy Trainings</h3>
+              <p>
+                Trainings on the clinical utilization of equine-assisted activities in therapy are offered periodically for mental-health professionals and counseling teams.
+              </p>
+              <p style="font-size: 0.92rem; color: var(--graphite-muted);">
+                Interested in scheduling a private training for your practice or organization? Reach out directly to discuss dates, format, and goals.
+              </p>
+            </div>
+            <div class="btn-group" style="margin-top: 1.25rem;">
+              <a class="btn btn-primary" href="mailto:dlynn1110@gmail.com?subject=LPC%20Supervision%20or%20Equine%20Training%20Inquiry">Email Debby Alexander</a>
+              <a class="btn btn-outline" href="tel:+18434539985">(843) 453-9985</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organic Transition: Programs (Soft Chalk) -> Our Team (Warm Chalk) -->
+    <div class="organic-divider bg-chalk" aria-hidden="true">
+      <svg viewBox="0 0 1440 88" fill="none" preserveAspectRatio="none">
+        <path d="M0 88V26C310 80 690 8 1060 44C1240 62 1360 42 1440 28V88H0Z" fill="#E8E4D6"/>
+        <path d="M0 18C315 72 695 0 1065 36C1245 54 1362 34 1440 20" stroke="#19362F" stroke-width="1.15" opacity="0.18"/>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         09. OUR TEAM — EDITORIAL CLINICIAN DIRECTORY
+         ==================================================================== -->
+    <section class="section bg-chalk-warm" id="team" aria-labelledby="team-heading">
+      <div class="container">
+        <div class="team-intro reveal">
+          <div>
+            <span class="eyebrow">Our Clinical Team</span>
+            <h2 id="team-heading">Four dedicated counselors on site.</h2>
+          </div>
+          <p class="lead" style="margin-bottom: 0;">
+            Every clinician holds a Master’s degree in Mental Health Counseling or a related field and maintains active licensure and continuing education.
+          </p>
+        </div>
+
+        <div class="team-editorial-list">
+          <!-- Clinician 1: Debby Alexander -->
+          <article class="clinician-profile reveal">
+            <div class="clinician-monogram">
+              <img
+                src="https://images.pexels.com/photos/40062802/pexels-photo-40062802.jpeg?auto=compress&cs=tinysrgb&w=600"
+                alt="Sample professional portrait placeholder for Debby Alexander, MS, LPC, LPCS"
+                loading="lazy"
+                width="340"
+                height="380"
+                onerror="this.style.display='none'">
+            </div>
+            <div>
+              <h3>Debby Alexander</h3>
+              <p class="clinician-credentials">MS, LPC, LPCS, LAC, NCC, CES-EAP, CTP · EMDR Trained · Natural Lifemanship Trained Level I · ADHD Clinical Service Provider</p>
+              <p>
+                Debby holds a Master’s Degree in Mental Health Counseling from Walden University and is a Licensed Professional Counselor, Licensed Professional Counselor Supervisor, Licensed Addictions Counselor, National Certified Counselor, Certified Trauma Professional, Certified Teacher in SC, and EAGALA Certified (2007–2022) Equine-Assisted Psychotherapist. She has worked in public education, private practice, and outpatient treatment, with primary grounding in CBT, EMDR, and equine-assisted activities.
+              </p>
+              <div class="clinician-contact-bar">
+                <a href="tel:+18434539985">(843) 453-9985</a>
+                <a href="mailto:dlynn1110@gmail.com">dlynn1110@gmail.com</a>
+                <span>On-Call Initial Scheduling · Supervision · EAP Proposals</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Clinician 2: Jill Kelley -->
+          <article class="clinician-profile reveal">
+            <div class="clinician-monogram tone-clay">
+              <img
+                src="https://images.pexels.com/photos/29405854/pexels-photo-29405854.jpeg?auto=compress&cs=tinysrgb&w=600"
+                alt="Sample professional portrait placeholder for Jill Kelley, M.A., LPC, CAC"
+                loading="lazy"
+                width="340"
+                height="380"
+                onerror="this.style.display='none'">
+            </div>
+            <div>
+              <h3>Jill Kelley</h3>
+              <p class="clinician-credentials">M.A., LPC, CAC, CES-EAP · EMDR Trained</p>
+              <p>
+                Jill is a Licensed Professional Counselor, Certified Addictions Counselor, and Certified Employee Assistance specialist trained in EMDR. She supports individuals, families, and EAP clients, and serves as a primary clinical contact for EMDR inquiries and Crisis Intervention Team response.
+              </p>
+              <div class="clinician-contact-bar">
+                <a href="tel:+18433074762">(843) 307-4762</a>
+                <a href="mailto:jkelley4762@gmail.com">jkelley4762@gmail.com</a>
+                <span>Individual Counseling · EMDR · Addictions · EAP</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Clinician 3: Alison Scruggs -->
+          <article class="clinician-profile reveal">
+            <div class="clinician-monogram">
+              <img
+                src="https://images.pexels.com/photos/40495567/pexels-photo-40495567.jpeg?auto=compress&cs=tinysrgb&w=600"
+                alt="Sample professional portrait placeholder for Alison Scruggs, M.A., LPC, NCC"
+                loading="lazy"
+                width="340"
+                height="380"
+                onerror="this.style.display='none'">
+            </div>
+            <div>
+              <h3>Alison Scruggs <span style="font-size: 0.9rem; font-weight: 400; color: var(--graphite-muted);">(formerly Graham)</span></h3>
+              <p class="clinician-credentials">M.A., LPC, NCC, CMH-EAP · EMDR Trained</p>
+              <p>
+                Alison is a Licensed Professional Counselor and National Certified Counselor with specialized EAP credentials and EMDR training, supporting individual, family, and organizational clients on site at Palmetto Counseling.
+              </p>
+              <div class="clinician-contact-bar">
+                <a href="tel:+18439920965">(843) 992-0965</a>
+                <a href="mailto:magraham17@gmail.com">magraham17@gmail.com</a>
+                <span>Individual Counseling · EMDR · EAP</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Clinician 4: Tammy Hailey -->
+          <article class="clinician-profile reveal">
+            <div class="clinician-monogram tone-graphite">
+              <img
+                src="https://images.pexels.com/photos/1181691/pexels-photo-1181691.jpeg?auto=compress&cs=tinysrgb&w=600"
+                alt="Sample professional portrait placeholder for Tammy Hailey, On-Site Counselor"
+                loading="lazy"
+                width="340"
+                height="380"
+                onerror="this.style.display='none'">
+            </div>
+            <div>
+              <h3>Tammy Hailey</h3>
+              <p class="clinician-credentials">On-Site Counselor · Master’s-Level Licensed Clinician</p>
+              <p>
+                Tammy is one of the four dedicated counselors on site at Palmetto Counseling of Hartsville. Please contact Tammy directly or reach our on-call scheduling line for current availability and specialty alignment.
+              </p>
+              <div class="clinician-contact-bar">
+                <a href="tel:+17044380279">(704) 438-0279</a>
+                <a href="mailto:tammyhailey789@gmail.com">tammyhailey789@gmail.com</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="caption-note" style="margin-top: 1.5rem;">
+          Note on portraits: Sample professional photographs are displayed as temporary layout placeholders and do not depict actual Palmetto Counseling staff. Replace each image with official clinician headshots prior to public launch.
+        </p>
+      </div>
+    </section>
+
+    <!-- Organic Transition: Our Team (Warm Chalk) -> New Clients (Soft Chalk) -->
+    <div class="organic-divider bg-chalk-warm" aria-hidden="true">
+      <svg viewBox="0 0 1440 88" fill="none" preserveAspectRatio="none">
+        <path d="M0 88V46C290 6 640 76 1010 30C1210 6 1350 22 1440 38V88H0Z" fill="#F2F0E7"/>
+        <path d="M0 38C295 -2 645 68 1015 22C1215 -2 1352 14 1440 30" stroke="#B87559" stroke-width="1.2" opacity="0.28"/>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         10. NEW CLIENTS — BEFORE YOU BEGIN
+         ==================================================================== -->
+    <section class="section bg-chalk" id="new-clients" aria-labelledby="new-clients-heading">
+      <div class="container">
+        <div class="new-clients-grid">
+          <div class="arrival-photo-stack reveal">
+            <img
+              src="https://images.pexels.com/photos/5336963/pexels-photo-5336963.jpeg?auto=compress&cs=tinysrgb&w=1000"
+              alt="Warm, reassuring conversation between a counselor and new client during an initial visit"
+              loading="lazy"
+              width="1000"
+              height="875"
+              onerror="this.style.display='none'">
+
+            <div class="policy-box">
+              <h3 style="font-size: 1.2rem; margin-bottom: 0.6rem; color: var(--cypress);">Published Insurance &amp; Payment Terms</h3>
+              <p style="font-size: 0.93rem; margin-bottom: 0.75rem;">
+                Palmetto Counseling accepts insurance and is in-network with <strong>most major managed care providers, including Medicaid</strong>.
+              </p>
+              <p style="font-size: 0.93rem; margin-bottom: 0.75rem;">
+                <strong>Out-of-Network &amp; Sliding Scale:</strong> If we are not currently enrolled with your provider, we offer a sliding fee scale and provide the necessary paperwork to file for reimbursement.
+              </p>
+              <p style="font-size: 0.93rem; margin-bottom: 0;">
+                <strong>Deductible Policy:</strong> If your deductible has been met, you are responsible for your co-pay at the time of service (any remaining balance is billed after insurance pays). If your deductible has not been met, full session payment is due at the time of service. Please let us know prior to scheduling if you anticipate complications.
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <span class="eyebrow">New Clients · Before You Begin</span>
+            <h2 id="new-clients-heading">What to expect for your first visit.</h2>
+            <p class="lead">
+              Starting counseling should feel straightforward and reassuring. Here is how appointments, arrival, and billing work at Palmetto Counseling.
+            </p>
+
+            <ol class="step-timeline">
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">1</span>
+                <div>
+                  <h4>Reach our on-call clinician</h4>
+                  <p style="margin-bottom: 0; font-size: 0.94rem; color: var(--graphite-muted);">
+                    All initial appointments are scheduled by our on-call clinician at <a href="tel:+18434539985"><strong>(843) 453-9985</strong></a> or via email at <a href="mailto:dlynn1110@gmail.com"><strong>dlynn1110@gmail.com</strong></a>. Eligible EAP participants may also schedule directly without going through HR.
+                  </p>
+                </div>
+              </li>
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">2</span>
+                <div>
+                  <h4>Verify insurance or fee arrangements</h4>
+                  <p style="margin-bottom: 0; font-size: 0.94rem; color: var(--graphite-muted);">
+                    Share your insurance plan (including Medicaid) or ask about our sliding fee scale prior to your first visit. For insurance or billing questions, call <a href="tel:+18434539985">(843) 453-9985</a>.
+                  </p>
+                </div>
+              </li>
+              <li class="step-item">
+                <span class="step-num" aria-hidden="true">3</span>
+                <div>
+                  <h4>Arrive at 5003 Una Road</h4>
+                  <p style="margin-bottom: 0; font-size: 0.94rem; color: var(--graphite-muted);">
+                    Our office is located on 30 private acres within 15 minutes of downtown Hartsville (5003 Una Road, Hartsville, SC 29550). All visits are <strong>by appointment only</strong>. If you plan to request outdoor or equine-assisted activities, wear comfortable, weather-appropriate clothing and closed-toe shoes.
+                  </p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="btn-group">
+              <a class="btn btn-primary" href="#contact">Start an Appointment Inquiry</a>
+              <a class="btn btn-outline" href="https://maps.google.com/?q=5003+Una+Road,+Hartsville,+SC+29550" target="_blank" rel="noopener noreferrer">Open Directions &#8599;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organic Transition: New Clients (Soft Chalk) -> Field Notes (Warm Chalk) -->
+    <div class="organic-divider bg-chalk" aria-hidden="true">
+      <svg viewBox="0 0 1440 86" fill="none" preserveAspectRatio="none">
+        <path d="M0 86V32C240 68 510 12 840 42C1110 66 1310 20 1440 12V86H0Z" fill="#E8E4D6"/>
+        <path d="M0 24C245 60 515 4 845 34C1115 58 1315 12 1440 4" stroke="#19362F" stroke-width="1.15" opacity="0.16"/>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         11. FIELD NOTES — EDITORIAL EDUCATIONAL RESOURCES
+         ==================================================================== -->
+    <section class="section bg-chalk-warm" id="field-notes" aria-labelledby="field-notes-heading">
+      <div class="container">
+        <div style="max-width: 64ch; margin-bottom: clamp(2.5rem, 5vw, 3.75rem);" class="reveal">
+          <span class="eyebrow">Field Notes</span>
+          <h2 id="field-notes-heading">Thoughtful guides for clients, families, and organizations.</h2>
+          <p class="lead">
+            Plain-language orientation notes to help you understand counseling modalities, workplace support, and what to expect—without clinical jargon.
+          </p>
+        </div>
+
+        <div class="field-notes-grid reveal">
+          <article class="note-featured">
+            <img
+              src="https://images.pexels.com/photos/41234999/pexels-photo-41234999.jpeg?auto=compress&cs=tinysrgb&w=1000"
+              alt="Serene pine woodland pathway in warm afternoon light illustrating the quiet 30-acre counseling setting"
+              loading="lazy"
+              width="1000"
+              height="625"
+              onerror="this.style.display='none'">
+            <div class="note-featured-body">
+              <span class="note-cat">Counseling Foundations</span>
+              <h3 style="margin-top: 0.35rem;">Choosing Between Traditional Office Therapy and Outdoor or Equine-Assisted Sessions</h3>
+              <p>
+                How Palmetto Counseling’s 30-acre setting allows clients to start in a quiet office room, incorporate equine-assisted activities upon request, and adjust the setting as their comfort and goals evolve.
+              </p>
+              <button class="note-read-btn" type="button" data-note="setting">Read Field Note &rarr;</button>
+            </div>
+          </article>
+
+          <div class="note-list">
+            <article class="note-item">
+              <span class="note-cat">Trauma &amp; Stress</span>
+              <h4>Understanding EMDR and Bilateral Stimulation</h4>
+              <p style="font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--graphite-muted);">
+                A clear introduction to how Eye Movement Desensitization and Reprocessing supports recovery from acute stress and trauma.
+              </p>
+              <button class="note-read-btn" type="button" data-note="emdr">Read Field Note &rarr;</button>
+            </article>
+
+            <article class="note-item">
+              <span class="note-cat">Family &amp; Attention Support</span>
+              <h4>Preparing for an ADHD Consultation or Co-Parenting Program</h4>
+              <p style="font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--graphite-muted);">
+                What families and co-parents can expect when seeking practical behavioral strategies and healthier communication patterns.
+              </p>
+              <button class="note-read-btn" type="button" data-note="family">Read Field Note &rarr;</button>
+            </article>
+
+            <article class="note-item">
+              <span class="note-cat">Organizational Wellbeing</span>
+              <h4>How EAP Access and Critical Incident Response Protect Teams</h4>
+              <p style="font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--graphite-muted);">
+                Why confidential, direct-to-clinician EAP scheduling and timely post-incident stabilization matter for schools and workplaces.
+              </p>
+              <button class="note-read-btn" type="button" data-note="workplace">Read Field Note &rarr;</button>
+            </article>
+
+            <article class="note-item">
+              <span class="note-cat">Professional Development</span>
+              <h4>Navigating LPC-A &amp; LPCS-Candidate Supervision in South Carolina</h4>
+              <p style="font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--graphite-muted);">
+                What to consider when choosing an LPC-Supervisor aligned with CBT, trauma-informed care, and experiential modalities.
+              </p>
+              <button class="note-read-btn" type="button" data-note="supervision">Read Field Note &rarr;</button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organic Transition: Field Notes (Warm Chalk) -> Contact (Soft Chalk) -->
+    <div class="organic-divider bg-chalk-warm" aria-hidden="true">
+      <svg viewBox="0 0 1440 88" fill="none" preserveAspectRatio="none">
+        <path d="M0 88V42C360 4 720 74 1090 32C1260 12 1370 26 1440 38V88H0Z" fill="#F2F0E7"/>
+        <path d="M0 34C365 -4 725 66 1095 24C1262 4 1372 18 1440 30" stroke="#B87559" stroke-width="1.2" opacity="0.28"/>
+      </svg>
+    </div>
+
+    <!-- ====================================================================
+         12. CONTACT & APPOINTMENT INQUIRY
+         ==================================================================== -->
+    <section class="section bg-chalk" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="reveal">
+            <span class="eyebrow">Contact Palmetto Counseling</span>
+            <h2 id="contact-heading">Reach us directly by phone or email.</h2>
+            <p class="lead">
+              All initial appointments, insurance questions, EAP proposals, and Taking the Reins inquiries are coordinated through our on-call clinician, or you may contact an individual counselor directly.
+            </p>
+
+            <ul class="direct-directory-list" aria-label="Direct clinician contact directory">
+              <li class="direct-directory-item">
+                <div>
+                  <strong>Debby Alexander</strong><br>
+                  <small style="color: var(--graphite-muted);">Initial Scheduling · Billing · EAP · Supervision</small>
+                </div>
+                <div style="text-align: right;">
+                  <a href="tel:+18434539985"><strong>(843) 453-9985</strong></a><br>
+                  <a href="mailto:dlynn1110@gmail.com">dlynn1110@gmail.com</a>
+                </div>
+              </li>
+              <li class="direct-directory-item">
+                <div>
+                  <strong>Jill Kelley</strong><br>
+                  <small style="color: var(--graphite-muted);">Counseling · EMDR · Addictions</small>
+                </div>
+                <div style="text-align: right;">
+                  <a href="tel:+18433074762"><strong>(843) 307-4762</strong></a><br>
+                  <a href="mailto:jkelley4762@gmail.com">jkelley4762@gmail.com</a>
+                </div>
+              </li>
+              <li class="direct-directory-item">
+                <div>
+                  <strong>Alison Scruggs</strong><br>
+                  <small style="color: var(--graphite-muted);">Counseling · EMDR · EAP</small>
+                </div>
+                <div style="text-align: right;">
+                  <a href="tel:+18439920965"><strong>(843) 992-0965</strong></a><br>
+                  <a href="mailto:magraham17@gmail.com">magraham17@gmail.com</a>
+                </div>
+              </li>
+              <li class="direct-directory-item">
+                <div>
+                  <strong>Tammy Hailey</strong><br>
+                  <small style="color: var(--graphite-muted);">On-Site Counselor</small>
+                </div>
+                <div style="text-align: right;">
+                  <a href="tel:+17044380279"><strong>(704) 438-0279</strong></a><br>
+                  <a href="mailto:tammyhailey789@gmail.com">tammyhailey789@gmail.com</a>
+                </div>
+              </li>
+            </ul>
+
+            <p style="font-size: 0.92rem; color: var(--graphite-muted);">
+              <strong>Address:</strong> 5003 Una Road, Hartsville, SC 29550<br>
+              <strong>Hours:</strong> By Appointment Only<br>
+              <strong>Emergency Notice:</strong> If you or someone you know is experiencing a life-threatening emergency, please call <strong>911</strong> or dial/text <strong>988</strong> (Suicide &amp; Crisis Lifeline).
+            </p>
+          </div>
+
+          <div class="contact-card reveal">
+            <h3>Prepare an Inquiry Message</h3>
+            <div class="privacy-callout">
+              <strong>Privacy &amp; Static Website Notice:</strong> Please do not include sensitive clinical details, diagnoses, or protected health information (PHI) in this form. Because this website is hosted as a static GitHub Pages site without a clinical intake server, submitting below validates your message and opens your email client (or lets you copy the formatted inquiry) to send directly to the practice.
+            </div>
+
+            <form class="form-grid" id="inquiry-form" novalidate>
+              <div class="form-row-two">
+                <div class="field-group">
+                  <label for="inq-name">Your Name *</label>
+                  <input class="field-input" id="inq-name" name="name" type="text" autocomplete="name" required>
+                  <span class="field-error" id="err-name" role="alert"></span>
+                </div>
+                <div class="field-group">
+                  <label for="inq-phone">Callback Phone *</label>
+                  <input class="field-input" id="inq-phone" name="phone" type="tel" autocomplete="tel" placeholder="(843) 555-0100" required>
+                  <span class="field-error" id="err-phone" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-row-two">
+                <div class="field-group">
+                  <label for="inq-email">Email Address *</label>
+                  <input class="field-input" id="inq-email" name="email" type="email" autocomplete="email" required>
+                  <span class="field-error" id="err-email" role="alert"></span>
+                </div>
+                <div class="field-group">
+                  <label for="inq-pathway">Inquiry Pathway *</label>
+                  <select class="field-select" id="inq-pathway" name="pathway" required>
+                    <option value="">Select a topic...</option>
+                    <option value="Personal & Family Counseling">Personal &amp; Family Counseling</option>
+                    <option value="EMDR Inquiry">EMDR Inquiry</option>
+                    <option value="Co-Parenting Boot Camp">Co-Parenting Boot Camp</option>
+                    <option value="ADHD Consultation">ADHD Consultation</option>
+                    <option value="Equine-Assisted Services">Equine-Assisted Services</option>
+                    <option value="EAP Scheduling (Eligible Employee)">EAP Scheduling (Eligible Employee)</option>
+                    <option value="Organizational EAP / Crisis / Workshop Proposal">Organizational EAP / Crisis / Workshop Proposal</option>
+                    <option value="Taking the Reins Program / Partnership">Taking the Reins Program / Partnership</option>
+                    <option value="LPC Supervision / Professional Training">LPC Supervision / Professional Training</option>
+                    <option value="Insurance or Billing Question">Insurance or Billing Question</option>
+                  </select>
+                  <span class="field-error" id="err-pathway" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="inq-message">Brief General Message * <small style="font-weight: 400; color: var(--graphite-muted);">(General scheduling preferences only—no confidential health info)</small></label>
+                <textarea class="field-textarea" id="inq-message" name="message" rows="4" required></textarea>
+                <span class="field-error" id="err-message" role="alert"></span>
+              </div>
+
+              <div class="btn-group">
+                <button class="btn btn-primary" type="submit">Prepare Email to Practice</button>
+                <button class="btn btn-outline" type="button" id="copy-inquiry-btn">Copy Formatted Inquiry</button>
+              </div>
+
+              <div class="form-feedback" id="form-feedback" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organic Transition: Contact (Soft Chalk) -> Site Footer (Deep Cypress) -->
+    <div class="organic-divider bg-chalk" aria-hidden="true">
+      <svg viewBox="0 0 1440 94" fill="none" preserveAspectRatio="none">
+        <path d="M0 94V30C290 86 640 8 1020 44C1220 64 1355 38 1440 20V94H0Z" fill="#122823"/>
+        <path d="M0 22C295 78 645 0 1025 36C1222 56 1358 30 1440 12" stroke="#D4DF82" stroke-width="1.4" opacity="0.55"/>
+        <path d="M0 40C290 92 640 18 1020 54C1220 72 1355 48 1440 32" stroke="#B87559" stroke-width="1.1" opacity="0.35"/>
+      </svg>
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       SITE FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-mark" href="#home" style="margin-bottom: 1rem;">
+            <svg class="brand-icon" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <circle cx="22" cy="22" r="20" stroke="#F2F0E7" stroke-width="1.4" opacity="0.5"/>
+              <path d="M8 27C14 21 19 20 24 23C29 26 33 24 37 19" stroke="#D4DF82" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M22 10V21M22 14L17 18M22 15L27 19" stroke="#B87559" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">Palmetto Counseling</span>
+              <span class="brand-sub">of Hartsville, SC</span>
+            </span>
+          </a>
+          <p style="font-size: 0.9rem; color: rgba(242, 240, 231, 0.78); max-width: 38ch;">
+            Licensed mental-health counseling on 30 private acres just outside Hartsville, South Carolina.
+          </p>
+          <p style="font-size: 0.88rem; color: rgba(242, 240, 231, 0.88); margin-bottom: 0;">
+            5003 Una Road, Hartsville, SC 29550<br>
+            By Appointment Only · <a href="tel:+18434539985" style="color: var(--lichen);">(843) 453-9985</a>
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Personal &amp; Family</h3>
+          <ul class="footer-links">
+            <li><a href="#personal-family">Personal &amp; Family Support</a></li>
+            <li><a href="#services">Counseling Services</a></li>
+            <li><a href="#emdr">EMDR Therapy</a></li>
+            <li><a href="#co-parenting">Co-Parenting Boot Camp</a></li>
+            <li><a href="#adhd">ADHD Consultation</a></li>
+            <li><a href="#equine">Equine-Assisted Services</a></li>
+            <li><a href="#new-clients">Before You Begin</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Organizations &amp; Programs</h3>
+          <ul class="footer-links">
+            <li><a href="#organizations">Organizational Support</a></li>
+            <li><a href="#eap">Employee Assistance (EAP)</a></li>
+            <li><a href="#critical-incident">Critical Incident Response</a></li>
+            <li><a href="#taking-the-reins">Taking the Reins Program</a></li>
+            <li><a href="#programs">LPC Supervision &amp; Trainings</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Practice</h3>
+          <ul class="footer-links">
+            <li><a href="#about">About Palmetto</a></li>
+            <li><a href="#team">Our Clinical Team</a></li>
+            <li><a href="#field-notes">Field Notes</a></li>
+            <li><a href="#contact">Contact &amp; Scheduling</a></li>
+            <li><a href="https://www.equineintervention.com" target="_blank" rel="noopener noreferrer">Equine Intervention, LLC &#8599;</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="current-year"></span> Palmetto Counseling of Hartsville. All rights reserved.</span>
+        <span>Crisis Support: Call 911 or Dial/Text 988 (Suicide &amp; Crisis Lifeline)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       ACCESSIBLE FIELD NOTE READER MODAL
+       ====================================================================== -->
+  <div class="modal-backdrop" id="note-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <button class="modal-close" type="button" id="modal-close-btn" aria-label="Close Field Note">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <span class="eyebrow" id="modal-category">Field Note</span>
+      <h2 id="modal-title" style="margin-bottom: 1.25rem;"></h2>
+      <div id="modal-body"></div>
+      <div class="btn-group" style="margin-top: 1.75rem;">
+        <a class="btn btn-primary" href="#contact" id="modal-contact-cta">Contact Our Practice</a>
+        <button class="btn btn-outline" type="button" id="modal-done-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       VANILLA JAVASCRIPT — Accessible, Progressive Enhancement
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Enable progressive reveal styles only when JS executes cleanly
+      document.documentElement.classList.add('js-enhanced');
+
+      // 1. Dynamic footer year
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // 2. Header scroll state
+      const header = document.getElementById('site-header');
+      function updateHeaderState() {
+        if (!header) return;
+        header.classList.toggle('is-scrolled', window.scrollY > 48);
+      }
+      window.addEventListener('scroll', updateHeaderState, { passive: true });
+      updateHeaderState();
+
+      // 3. Desktop Dropdown Navigation (Accessible Click + Escape + Outside Click)
+      const dropdownItems = document.querySelectorAll('[data-dropdown]');
+      function closeAllDropdowns(exceptItem) {
+        dropdownItems.forEach(function (item) {
+          if (item !== exceptItem) {
+            item.setAttribute('data-open', 'false');
+            const trigger = item.querySelector('.nav-trigger');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      dropdownItems.forEach(function (item) {
+        const trigger = item.querySelector('.nav-trigger');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = item.getAttribute('data-open') === 'true';
+          closeAllDropdowns(item);
+          item.setAttribute('data-open', String(!isOpen));
+          trigger.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        item.querySelectorAll('.dropdown-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            closeAllDropdowns(null);
+          });
+        });
+      });
+
+      document.addEventListener('click', function () {
+        closeAllDropdowns(null);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeAllDropdowns(null);
+          closeMobileDrawer();
+          closeNoteModal();
+        }
+      });
+
+      // 4. Mobile Navigation Drawer
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const mobileOpenBtn = document.getElementById('mobile-open-btn');
+      const mobileCloseBtn = document.getElementById('mobile-close-btn');
+
+      function openMobileDrawer() {
+        if (!mobileDrawer) return;
+        mobileDrawer.classList.add('is-open');
+        mobileDrawer.setAttribute('aria-hidden', 'false');
+        if (mobileOpenBtn) mobileOpenBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+        if (mobileCloseBtn) mobileCloseBtn.focus();
+      }
+
+      function closeMobileDrawer() {
+        if (!mobileDrawer || !mobileDrawer.classList.contains('is-open')) return;
+        mobileDrawer.classList.remove('is-open');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
+        if (mobileOpenBtn) {
+          mobileOpenBtn.setAttribute('aria-expanded', 'false');
+          mobileOpenBtn.focus();
+        }
+        document.body.style.overflow = '';
+      }
+
+      if (mobileOpenBtn) mobileOpenBtn.addEventListener('click', openMobileDrawer);
+      if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', closeMobileDrawer);
+      if (mobileDrawer) {
+        mobileDrawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', closeMobileDrawer);
+        });
+      }
+
+      // 5. Generic Accessible Tab Switcher (Support Navigator + EAP Toggle)
+      function initTabs(tabSelector, panelSelector) {
+        const tabs = Array.from(document.querySelectorAll(tabSelector));
+        const panels = Array.from(document.querySelectorAll(panelSelector));
+        if (!tabs.length) return;
+
+        function activateTab(selectedTab) {
+          const targetId = selectedTab.getAttribute('aria-controls');
+          tabs.forEach(function (tab) {
+            const isSelected = tab === selectedTab;
+            tab.setAttribute('aria-selected', String(isSelected));
+          });
+          panels.forEach(function (panel) {
+            panel.classList.toggle('is-active', panel.id === targetId);
+          });
+        }
+
+        tabs.forEach(function (tab, index) {
+          tab.addEventListener('click', function () {
+            activateTab(tab);
+          });
+          tab.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              const next = tabs[(index + 1) % tabs.length];
+              next.focus();
+              activateTab(next);
+            } else if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              const prev = tabs[(index - 1 + tabs.length) % tabs.length];
+              prev.focus();
+              activateTab(prev);
+            }
+          });
+        });
+      }
+
+      initTabs('.journey-tab', '.navigator-panel');
+      initTabs('.org-toggle-btn', '.org-panel');
+
+      // 6. Core Services Accordion Rows
+      const serviceTriggers = document.querySelectorAll('.service-row-trigger');
+      serviceTriggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          const expanded = trigger.getAttribute('aria-expanded') === 'true';
+          const targetId = trigger.getAttribute('aria-controls');
+          const panel = targetId ? document.getElementById(targetId) : null;
+          trigger.setAttribute('aria-expanded', String(!expanded));
+          if (panel) {
+            panel.hidden = expanded;
+          }
+        });
+      });
+
+      // 7. Field Notes Modal Reader (Educational, Factual, Non-Diagnostic)
+      const fieldNotesData = {
+        setting: {
+          category: 'Counseling Foundations',
+          title: 'Choosing Between Traditional Office Therapy and Outdoor or Equine-Assisted Sessions',
+          paragraphs: [
+            'At Palmetto Counseling of Hartsville, our offices sit on 30 private acres within 15 minutes of downtown Hartsville. This setting lets clients choose traditional private office therapy, incorporate equine-assisted activities through our partnership with Equine Intervention, LLC, or combine both as their needs evolve.',
+            'Every counseling arrangement begins with a conversation with a Master’s-level licensed counselor. Equine-assisted sessions are always optional and are never required to receive care at Palmetto Counseling.',
+            'For clients who do choose equine-assisted activities, sessions are facilitated by practitioners certified or trained through EAGALA, the OK Corral Series, or the Natural Lifemanship Institute.'
+          ]
+        },
+        emdr: {
+          category: 'Trauma & Stress',
+          title: 'Understanding EMDR and Bilateral Stimulation',
+          paragraphs: [
+            'Eye Movement Desensitization and Reprocessing (EMDR) is an evidence-based psychotherapy modality used for trauma-related disorders, acute stress, PTSD, complicated trauma, mood concerns, and acute crisis situations.',
+            'Rather than relying solely on talking through distressing events in detail, EMDR uses structured phases and bilateral stimulation to help reduce the emotional charge of negative core beliefs and strengthen more adaptive beliefs.',
+            'Three clinicians at Palmetto Counseling are trained in EMDR and currently offer these services. For specific questions or availability, you may contact Debby Alexander at (843) 453-9985 or Jill Kelley at (843) 307-4762.'
+          ]
+        },
+        family: {
+          category: 'Family & Attention Support',
+          title: 'Preparing for an ADHD Consultation or Co-Parenting Program',
+          paragraphs: [
+            'Families often reach out when daily routines, school communication, or household transitions begin feeling unsustainable. Our ADHD Consultation service is supported by an ADHD Clinical Service Provider with background experience in both mental-health counseling and South Carolina public schools.',
+            'For separated, divorced, or blended-family parents seeking steadier communication, Palmetto Counseling also offers the structured 5-session Co-Parenting Boot Camp ($750 up front, equine-assisted format), with curriculum details available upon request and written completion documentation provided if needed.'
+          ]
+        },
+        workplace: {
+          category: 'Organizational Wellbeing',
+          title: 'How EAP Access and Critical Incident Response Protect Teams',
+          paragraphs: [
+            'Employee Assistance Programs (EAP) work best when employees feel safe using them. At Palmetto Counseling, eligible employees and dependents of participating organizations (City of Hartsville, Darlington County School District, and SC Governor’s School for Science and Mathematics) can schedule directly with us without routing their request through HR.',
+            'When a workplace or school experiences a traumatic event—such as a natural disaster, the loss of a colleague, or violence—our Critical Incident Response Team partners with leadership to address immediate high-risk needs, stabilize the community, and coordinate ongoing care.'
+          ]
+        },
+        supervision: {
+          category: 'Professional Development',
+          title: 'Navigating LPC-A & LPCS-Candidate Supervision in South Carolina',
+          paragraphs: [
+            'Quality clinical supervision provides more than licensure hours—it builds clinical judgment, ethical grounding, and sustainable therapeutic practice.',
+            'Debby Alexander, MS, LPC, LPCS provides supervision for LPC-A and LPCS candidates at a published rate of $60/hour, drawing on experience across public education, private practice, and outpatient treatment with primary theoretical foundations in CBT, EMDR, and equine-assisted activities.'
+          ]
+        }
+      };
+
+      const noteModal = document.getElementById('note-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalCategory = document.getElementById('modal-category');
+      const modalBody = document.getElementById('modal-body');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalDoneBtn = document.getElementById('modal-done-btn');
+      const modalContactCta = document.getElementById('modal-contact-cta');
+      let lastFocusedBtn = null;
+
+      function openNoteModal(noteKey, triggerBtn) {
+        const note = fieldNotesData[noteKey];
+        if (!note || !noteModal) return;
+        lastFocusedBtn = triggerBtn;
+
+        modalCategory.textContent = note.category;
+        modalTitle.textContent = note.title;
+        modalBody.innerHTML = '';
+        note.paragraphs.forEach(function (text) {
+          const p = document.createElement('p');
+          p.textContent = text;
+          modalBody.appendChild(p);
+        });
+
+        noteModal.classList.add('is-open');
+        noteModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        if (modalCloseBtn) modalCloseBtn.focus();
+      }
+
+      function closeNoteModal() {
+        if (!noteModal || !noteModal.classList.contains('is-open')) return;
+        noteModal.classList.remove('is-open');
+        noteModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocusedBtn) lastFocusedBtn.focus();
+      }
+
+      document.querySelectorAll('[data-note]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openNoteModal(btn.getAttribute('data-note'), btn);
+        });
+      });
+
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeNoteModal);
+      if (modalDoneBtn) modalDoneBtn.addEventListener('click', closeNoteModal);
+      if (modalContactCta) modalContactCta.addEventListener('click', closeNoteModal);
+      if (noteModal) {
+        noteModal.addEventListener('click', function (e) {
+          if (e.target === noteModal) closeNoteModal();
+        });
+      }
+
+      // 8. Inquiry Form Validation & Truthful Static Delivery (COMMAND 20)
+      const inquiryForm = document.getElementById('inquiry-form');
+      const feedbackBox = document.getElementById('form-feedback');
+      const copyBtn = document.getElementById('copy-inquiry-btn');
+
+      function validateForm() {
+        const name = document.getElementById('inq-name');
+        const phone = document.getElementById('inq-phone');
+        const email = document.getElementById('inq-email');
+        const pathway = document.getElementById('inq-pathway');
+        const message = document.getElementById('inq-message');
+
+        const errName = document.getElementById('err-name');
+        const errPhone = document.getElementById('err-phone');
+        const errEmail = document.getElementById('err-email');
+        const errPathway = document.getElementById('err-pathway');
+        const errMessage = document.getElementById('err-message');
+
+        let valid = true;
+
+        errName.textContent = '';
+        errPhone.textContent = '';
+        errEmail.textContent = '';
+        errPathway.textContent = '';
+        errMessage.textContent = '';
+
+        if (!name.value.trim()) {
+          errName.textContent = 'Please enter your name.';
+          valid = false;
+        }
+        if (!phone.value.trim() || phone.value.replace(/\D/g, '').length < 7) {
+          errPhone.textContent = 'Please enter a valid callback phone number.';
+          valid = false;
+        }
+        if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+          errEmail.textContent = 'Please enter a valid email address.';
+          valid = false;
+        }
+        if (!pathway.value) {
+          errPathway.textContent = 'Please choose an inquiry pathway.';
+          valid = false;
+        }
+        if (!message.value.trim() || message.value.trim().length < 10) {
+          errMessage.textContent = 'Please enter a brief general message (at least 10 characters).';
+          valid = false;
+        }
+
+        if (!valid) return null;
+
+        return {
+          name: name.value.trim(),
+          phone: phone.value.trim(),
+          email: email.value.trim(),
+          pathway: pathway.value,
+          message: message.value.trim()
+        };
+      }
+
+      function formatInquiryText(data) {
+        return [
+          'Palmetto Counseling of Hartsville — Website Inquiry',
+          '--------------------------------------------------',
+          'Name: ' + data.name,
+          'Phone: ' + data.phone,
+          'Email: ' + data.email,
+          'Pathway: ' + data.pathway,
+          '',
+          'Message:',
+          data.message
+        ].join('\n');
+      }
+
+      if (inquiryForm) {
+        inquiryForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const data = validateForm();
+          if (!data) {
+            feedbackBox.hidden = true;
+            return;
+          }
+
+          const subject = encodeURIComponent('Website Inquiry: ' + data.pathway);
+          const body = encodeURIComponent(formatInquiryText(data));
+          const mailtoUrl = 'mailto:dlynn1110@gmail.com?subject=' + subject + '&body=' + body;
+
+          feedbackBox.hidden = false;
+          feedbackBox.innerHTML =
+            '<strong>Your inquiry is validated and ready to send.</strong> Because this is a static website, your message has <em>not</em> been transmitted automatically. Opening your default email app to send to <strong>dlynn1110@gmail.com</strong>—or you can <a href="' +
+            mailtoUrl +
+            '">click here to open your email client</a>, use the "Copy Formatted Inquiry" button, or call <a href="tel:+18434539985">(843) 453-9985</a>.';
+
+          window.location.href = mailtoUrl;
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          const data = validateForm();
+          if (!data) {
+            feedbackBox.hidden = true;
+            return;
+          }
+
+          const formatted = formatInquiryText(data);
+          const tempArea = document.createElement('textarea');
+          tempArea.value = formatted;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.opacity = '0';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+
+          let copied = false;
+          try {
+            copied = document.execCommand('copy');
+          } catch (err) {
+            copied = false;
+          }
+          document.body.removeChild(tempArea);
+
+          feedbackBox.hidden = false;
+          if (copied) {
+            feedbackBox.innerHTML =
+              '<strong>Formatted inquiry copied to your clipboard.</strong> Paste it into an email to <strong>dlynn1110@gmail.com</strong> or call <a href="tel:+18434539985">(843) 453-9985</a>. Nothing has been transmitted automatically.';
+          } else {
+            feedbackBox.innerHTML =
+              '<strong>Ready to send:</strong> Please email <strong>dlynn1110@gmail.com</strong> or call <a href="tel:+18434539985">(843) 453-9985</a> directly.';
+          }
+        });
+      }
+
+      // 9. Subtle Scroll Reveal (IntersectionObserver with Reduced-Motion Safety)
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+
+        revealEls.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
